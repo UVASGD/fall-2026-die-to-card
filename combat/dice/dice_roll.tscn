@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c7p7jhd33suc0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e54ct"]
+
+[node name="DiceRoll" type="Node2D" unique_id=1115572491]
+
+[node name="Button" type="Button" parent="." unique_id=145952765]
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+
+[node name="RigidBody2D" type="RigidBody2D" parent="." unique_id=1075068521]
+disable_mode = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RigidBody2D" unique_id=233173518]
+position = Vector2(34, 2)
+shape = SubResource("RectangleShape2D_e54ct")

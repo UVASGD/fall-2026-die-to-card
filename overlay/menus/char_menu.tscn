@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://0m6rp18u1byk"]
+
+[ext_resource type="Script" uid="uid://kgh4tlx8ldbp" path="res://overlay/menus/char_menu.gd" id="1_fmgk4"]
+[ext_resource type="Texture2D" uid="uid://dwcrxkxk8np4a" path="res://icon.svg" id="2_dr6mv"]
+
+[node name="CharMenu" type="Control" unique_id=1126702116]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fmgk4")
+
+[node name="Character 1 Button" type="TextureButton" parent="." unique_id=2001090622]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 125.0
+offset_top = 386.0
+offset_right = 253.0
+offset_bottom = 514.0
+texture_normal = ExtResource("2_dr6mv")
+ignore_texture_size = true
+script = ExtResource("1_fmgk4")
+
+[node name="Character 2 Button" type="TextureButton" parent="." unique_id=1606506320]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 510.0
+offset_top = 386.0
+offset_right = 638.0
+offset_bottom = 514.0
+texture_normal = ExtResource("2_dr6mv")
+ignore_texture_size = true
+script = ExtResource("1_fmgk4")
+
+[node name="Character 3 Button" type="TextureButton" parent="." unique_id=1485790424]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 919.0
+offset_top = 386.0
+offset_right = 1047.0
+offset_bottom = 514.0
+texture_normal = ExtResource("2_dr6mv")
+ignore_texture_size = true
+script = ExtResource("1_fmgk4")
+
+[node name="Label" type="Label" parent="." unique_id=814081811]
+layout_mode = 0
+offset_left = 359.0
+offset_top = 2.0
+offset_right = 789.0
+offset_bottom = 256.0
+theme_override_font_sizes/font_size = 54
+text = "cvbdfbdfbbf"
+horizontal_alignment = 1
+script = ExtResource("1_fmgk4")
+
+[node name="Select" type="TextureButton" parent="." unique_id=173327299]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 992.0
+offset_top = 571.0
+offset_right = 1150.0
+offset_bottom = 644.0
+texture_normal = ExtResource("2_dr6mv")
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
+[connection signal="button_down" from="Character 1 Button" to="." method="_on_texture_button_button_down"]
+[connection signal="mouse_entered" from="Character 1 Button" to="." method="_on_texture_button_mouse_entered"]
+[connection signal="pressed" from="Character 1 Button" to="." method="_on_texture_button_pressed"]
+[connection signal="mouse_entered" from="Character 2 Button" to="." method="_on_texture_button_2_mouse_entered"]
+[connection signal="pressed" from="Character 2 Button" to="." method="_on_texture_button_2_pressed"]
+[connection signal="mouse_entered" from="Character 3 Button" to="." method="_on_texture_button_3_mouse_entered"]
+[connection signal="pressed" from="Select" to="." method="_on_select_pressed"]
