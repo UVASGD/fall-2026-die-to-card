@@ -50,63 +50,6 @@ theme_override_constants/h_separation = 65
 theme_override_constants/v_separation = 65
 columns = 2
 
-[node name="draggable_element" parent="ScrollContainer/Grid" unique_id=1394648207 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element2" parent="ScrollContainer/Grid" unique_id=644196072 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element3" parent="ScrollContainer/Grid" unique_id=1060831730 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element4" parent="ScrollContainer/Grid" unique_id=1656830202 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element11" parent="ScrollContainer/Grid" unique_id=364559461 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element12" parent="ScrollContainer/Grid" unique_id=2024365443 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element13" parent="ScrollContainer/Grid" unique_id=2084843756 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element14" parent="ScrollContainer/Grid" unique_id=1151175308 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element5" parent="ScrollContainer/Grid" unique_id=1999560862 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element6" parent="ScrollContainer/Grid" unique_id=1344326982 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element7" parent="ScrollContainer/Grid" unique_id=636686914 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element8" parent="ScrollContainer/Grid" unique_id=500133825 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element9" parent="ScrollContainer/Grid" unique_id=926346556 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element10" parent="ScrollContainer/Grid" unique_id=1076405632 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element15" parent="ScrollContainer/Grid" unique_id=352234361 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element16" parent="ScrollContainer/Grid" unique_id=1773030949 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element17" parent="ScrollContainer/Grid" unique_id=62012793 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element18" parent="ScrollContainer/Grid" unique_id=1987489293 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element19" parent="ScrollContainer/Grid" unique_id=327769305 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
 [node name="draggable_element20" parent="ScrollContainer/Grid" unique_id=1797756747 instance=ExtResource("4_shjnf")]
 layout_mode = 2
 
@@ -129,42 +72,6 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="draggable_element27" parent="ScrollContainer/Grid" unique_id=226829853 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element28" parent="ScrollContainer/Grid" unique_id=115818285 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element29" parent="ScrollContainer/Grid" unique_id=1647324094 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element30" parent="ScrollContainer/Grid" unique_id=153029928 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element31" parent="ScrollContainer/Grid" unique_id=90273025 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element32" parent="ScrollContainer/Grid" unique_id=1201191835 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element33" parent="ScrollContainer/Grid" unique_id=1392673522 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element34" parent="ScrollContainer/Grid" unique_id=2005274201 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element35" parent="ScrollContainer/Grid" unique_id=749574169 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element36" parent="ScrollContainer/Grid" unique_id=48909416 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element37" parent="ScrollContainer/Grid" unique_id=1054343408 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element38" parent="ScrollContainer/Grid" unique_id=730761088 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element39" parent="ScrollContainer/Grid" unique_id=1601314720 instance=ExtResource("4_shjnf")]
 layout_mode = 2
 
 [node name="draggable_element40" parent="ScrollContainer/Grid" unique_id=762829563 instance=ExtResource("4_shjnf")]

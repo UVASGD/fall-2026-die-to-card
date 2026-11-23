@@ -57,9 +57,14 @@ func finish_drag() -> void:
 	for dest in destinations:
 		if is_instance_valid(dest):
 			if dest.get_global_rect().has_point(get_global_mouse_position()):
-				target_slot = dest
 				print("Overlapped destination: ", dest.name)
-				break
+				if len(dest.get_children()) > 1:
+					print("Destination ", dest.name, " contains children. Skipping 
+					 destination and searching for other destination at mouse position.")
+				else:
+					target_slot = dest
+					print("Element added as child to destination ", dest.name)
+					break
 
 	if target_slot:
 		reparent(target_slot, false)
