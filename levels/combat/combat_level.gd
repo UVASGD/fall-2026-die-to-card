@@ -5,6 +5,7 @@ extends Level
 
 @export var combat_grid : CombatGrid
 @export var combat_encounter : CombatEncounter
+@export var enemy_manager : EnemyManager
 
 # prep for combat woo
 func enter():

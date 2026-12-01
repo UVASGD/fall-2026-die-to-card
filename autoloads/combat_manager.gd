@@ -6,8 +6,8 @@ extends Node
 signal phase_change(new_phase : PHASE)
 signal player_health_changed(value : int)
 signal player_reserves_changed(value : int)
-#signal enemy_health_changed(value : int)
-#signal enemy_reserves_changed(value: int)
+signal enemy_health_changed(value : int)
+signal enemy_reserves_changed(value: int)
 
 enum PHASE {
 	NONE, 
@@ -44,19 +44,27 @@ var in_combat : bool = false:
 var player_reserves : int = 3:
 	set(value):
 		player_reserves = value
-		player_reserves_changed.emit(value)
+		player_reserves_changed.emit(player_reserves)
 var player_health : int = 10:
 	set(value):
-		player_health = value
-		player_health_changed.emit(value)
+		player_health = max(0,value)
+		player_health_changed.emit(player_health)
 var player_draw : int = 5 # how many cards the player draws in COMMAND
 #endregion
-#TODO: these when I make the basic ai work
+
 #region enemy_values
-var enemy_reserves : int = 3
-var enemy_health : int = 10
-var selected_dice : Control = null  #TODO: Fix this
+var enemy_reserves : int = 3:
+	set(value):
+		enemy_reserves = value
+		enemy_reserves_changed.emit(enemy_reserves)
+var enemy_health : int = 10:
+	set(value):
+		enemy_health = max(0,value)
+		enemy_health_changed.emit(enemy_health)
 #endregion
+
+var selected_dice : Control = null  #TODO: Fix this (when I get to it)
+
 #handling player interaction with the grid (DEPLOY,COMMAND)
 #TODO: mouseovers show up tooltip with tile + unit data
 func _input(event: InputEvent) -> void:
@@ -72,7 +80,7 @@ func _input(event: InputEvent) -> void:
 					if map_pos in combat_grid.terrain_map.get_used_cells():
 						#INFO: DEPLOY handling
 						if current_phase == PHASE.DEPLOY:
-							deploy(map_pos)
+							player_deploy(map_pos)
 						#INFO: COMMAND handling
 						if current_phase == PHASE.COMMAND:
 							var unit : Unit = combat_grid.unit_grid.get(map_pos)
@@ -132,8 +140,9 @@ func _phase_change(new_phase : PHASE):
 			combat_menu.card_manager.current_select_mode = CombatActionCardManager.SELECT_MODE.NONE
 #endregion
 
+#region DEPLOY
 #handle deploy off of mouse click (This is here to make _input less bulky)
-func deploy(map_pos : Vector2):
+func player_deploy(map_pos : Vector2):
 	var current_tile : CombatTile = combat_grid.get_combat_tile(map_pos)
 	if current_tile.territory == CombatTile.TERRITORY.PLAYER:
 		var selected_unit : Unit = combat_menu.unit_selection.get_selected_unit()
@@ -141,7 +150,7 @@ func deploy(map_pos : Vector2):
 			selected_unit = selected_unit.duplicate(8)
 			#backup cost check, but shouldn't be necessary
 			if selected_unit.unit_data.cost > player_reserves:
-				print("too costly triggered, but how?")
+				print("too costly triggered for player, but how?")
 				combat_menu.unit_selection.deselect_unit()
 				combat_menu.unit_selection.check_affordable()
 			else:
@@ -152,6 +161,26 @@ func deploy(map_pos : Vector2):
 				else:
 					player_reserves -= selected_unit.unit_data.cost
 					combat_menu.unit_selection.deselect_unit()
+
+#handling deployment by enemies (the method to reaching this is different from players, so this is a seperate function)
+func enemy_deploy(map_pos : Vector2, unit : Unit) -> bool:
+	var current_tile : CombatTile = combat_grid.get_combat_tile(map_pos)
+	if current_tile.territory == CombatTile.TERRITORY.ENEMY:
+		if unit != null:
+			if unit.unit_data.cost > enemy_reserves:
+				assert(unit.unit_data.cost < enemy_reserves,"enemy tried placing unit that cost too much, this should not happen!")
+			else:
+				var success : bool = combat_grid.move_unit(unit,map_pos,true)
+				if !success:
+					assert(success,"enemy unit failed to place (move_unit failed), this should not happen!")
+				else:
+					return true
+		else:
+			assert(unit != null,"enemy provided null unit, this should not happen")
+	else:
+		assert(current_tile.territory == CombatTile.TERRITORY.ENEMY,"enemy tried to place unit on tile not in its territory, this should not happen!")
+	return false
+#endregion
 
 #region EXECUTE
 func handle_execute():
@@ -213,11 +242,20 @@ func process_intent(intent : Array):
 	assert(card_action != null,"Provided null card action! No intent processing")
 	match card_action.intent_type:
 		Unit.INTENT_TYPE.HEAL:
-			var targets : Array[Unit] = args_to_targets(intent)
+			var targets : Array[Unit] = args_to_targets(intent,unit.enemy)
 			for i in targets:
 				i.heal(card_action.value)
 		Unit.INTENT_TYPE.MOVE:
-			combat_grid.move_unit(unit,Vector2i(unit_coords.x+card_action.value,unit_coords.y))
+			if not unit.enemy:
+				var success : bool = combat_grid.move_unit(unit,Vector2i(unit_coords.x+card_action.value,unit_coords.y))
+				if not success:
+					pass
+					#TODO: nice little animation here perhaps, or do nothing idk
+			else:
+				var success : bool = combat_grid.move_unit(unit,Vector2i(unit_coords.x-card_action.value,unit_coords.y))
+				if not success:
+					pass
+					#TODO: nice little animation here perhaps, or do nothing idk
 		Unit.INTENT_TYPE.DEFEND:
 			pass
 			##var unit_coords : Vector2i
@@ -226,12 +264,12 @@ func process_intent(intent : Array):
 				#unit_coords = i2
 			##TODO: build in defend here!
 		Unit.INTENT_TYPE.ATTACK:
-			var targets : Array[Unit] = args_to_targets(intent)
+			var targets : Array[Unit] = args_to_targets(intent,unit.enemy)
 			for i in targets:
 				i.take_damage(card_action.value)
 	unit.clear_intents()
 
-func args_to_targets(intent : Array) -> Array[Unit]:
+func args_to_targets(intent : Array, enemy : bool) -> Array[Unit]:
 	var targets : Array[Unit] = []
 	#obtaining and verifing data
 	var card_action : CardAction = intent.get(0)
@@ -280,7 +318,11 @@ func args_to_targets(intent : Array) -> Array[Unit]:
 			displacement = Vector2i.ZERO
 		
 		#area targeting
-		var cell_coords : Vector2i = unit_coords + displacement
+		var cell_coords : Vector2i
+		if not enemy:
+			cell_coords = unit_coords + displacement
+		else:
+			cell_coords = unit_coords + Vector2i(-displacement.x,displacement.y)
 		match area:
 			"cell":
 				targets.append(combat_grid.target_cell(cell_coords))
@@ -299,23 +341,18 @@ func args_to_targets(intent : Array) -> Array[Unit]:
 				return targets
 		
 		#cleaning out unwanted targets
-		var unit_data : UnitData = intent.get(1)
-		var enemy : bool = false
-		if unit_data != null:
-			enemy = unit_data.is_enemy
-			var erase_list : Array[Unit]
-			match target: 
-				"ally":
-					for i in targets:
-						if not enemy == i.enemy:
-							erase_list.append(i)
-				"enemy":
-					for i in targets:
-						if enemy == i.enemy:
-							erase_list.append(i)
-			for i in erase_list:
-				targets.erase(i)
-		assert(unit_data != null,"Unit data should not be null for intent!")
+		var erase_list : Array[Unit]
+		match target: 
+			"ally":
+				for i in targets:
+					if not enemy == i.enemy:
+						erase_list.append(i)
+			"enemy":
+				for i in targets:
+					if enemy == i.enemy:
+						erase_list.append(i)
+		for i in erase_list:
+			targets.erase(i)
 	else:
 		return [combat_grid.unit_grid.get(unit_coords)]
 	return targets
