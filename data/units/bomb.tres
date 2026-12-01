@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://dbj37qa83hwv"]
+
+[ext_resource type="Script" uid="uid://bvoibweo8641m" path="res://combat/unit/unit_data.gd" id="1_3bqg4"]
+
+[resource]
+script = ExtResource("1_3bqg4")
+unit_uid = "uid://dycfwc7itxmk8"
+name = "bomb"
+max_health = 1
+speed = 1
+defense = 1
+cost = 1
+metadata/_custom_type_script = "uid://bvoibweo8641m"

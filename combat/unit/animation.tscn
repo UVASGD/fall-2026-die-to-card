@@ -21,27 +21,25 @@ animation = &"default_unit/move"
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wb6sv"]
 switch_mode = 2
 advance_mode = 2
+advance_condition = &"die"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gls02"]
-advance_mode = 2
+advance_condition = &"hurt"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1jwxw"]
-advance_mode = 2
+advance_condition = &"do_somthing"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6d0mv"]
-switch_mode = 2
-advance_mode = 2
-
-[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lubv3"]
 switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mq5v4"]
 switch_mode = 2
 advance_mode = 2
+advance_condition = &"stop_doing"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2f6ne"]
-advance_mode = 2
+advance_condition = &"moving"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_drxnt"]
 switch_mode = 2
@@ -55,26 +53,31 @@ switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_wsc3n"]
-states/End/position = Vector2(979, 118)
+states/End/position = Vector2(884, 118)
 states/Start/position = Vector2(71, 118)
-states/default_unit_death/node = SubResource("AnimationNodeAnimation_dpgpm")
-states/default_unit_death/position = Vector2(764, 118)
-states/default_unit_do/node = SubResource("AnimationNodeAnimation_ymvjx")
-states/default_unit_do/position = Vector2(427, -3)
-states/default_unit_hurt/node = SubResource("AnimationNodeAnimation_jfbka")
-states/default_unit_hurt/position = Vector2(544, 118)
-states/default_unit_idle/node = SubResource("AnimationNodeAnimation_5bm46")
-states/default_unit_idle/position = Vector2(253, 118)
-states/default_unit_move/node = SubResource("AnimationNodeAnimation_8qky7")
-states/default_unit_move/position = Vector2(427, 237)
-transitions = ["default_unit_hurt", "default_unit_death", SubResource("AnimationNodeStateMachineTransition_wb6sv"), "default_unit_idle", "default_unit_hurt", SubResource("AnimationNodeStateMachineTransition_gls02"), "default_unit_idle", "default_unit_do", SubResource("AnimationNodeStateMachineTransition_1jwxw"), "default_unit_hurt", "default_unit_idle", SubResource("AnimationNodeStateMachineTransition_6d0mv"), "default_unit_do", "default_unit_move", SubResource("AnimationNodeStateMachineTransition_lubv3"), "default_unit_move", "default_unit_idle", SubResource("AnimationNodeStateMachineTransition_mq5v4"), "default_unit_idle", "default_unit_move", SubResource("AnimationNodeStateMachineTransition_2f6ne"), "default_unit_do", "default_unit_idle", SubResource("AnimationNodeStateMachineTransition_drxnt"), "Start", "default_unit_idle", SubResource("AnimationNodeStateMachineTransition_apqhs"), "default_unit_death", "End", SubResource("AnimationNodeStateMachineTransition_6xpo2")]
-graph_offset = Vector2(29, -53)
+states/death/node = SubResource("AnimationNodeAnimation_dpgpm")
+states/death/position = Vector2(705, 118)
+states/do/node = SubResource("AnimationNodeAnimation_ymvjx")
+states/do/position = Vector2(380, -1)
+states/hurt/node = SubResource("AnimationNodeAnimation_jfbka")
+states/hurt/position = Vector2(544, 118)
+states/idle/node = SubResource("AnimationNodeAnimation_5bm46")
+states/idle/position = Vector2(253, 118)
+states/move/node = SubResource("AnimationNodeAnimation_8qky7")
+states/move/position = Vector2(380, 237)
+transitions = ["hurt", "death", SubResource("AnimationNodeStateMachineTransition_wb6sv"), "idle", "hurt", SubResource("AnimationNodeStateMachineTransition_gls02"), "idle", "do", SubResource("AnimationNodeStateMachineTransition_1jwxw"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_6d0mv"), "move", "idle", SubResource("AnimationNodeStateMachineTransition_mq5v4"), "idle", "move", SubResource("AnimationNodeStateMachineTransition_2f6ne"), "do", "idle", SubResource("AnimationNodeStateMachineTransition_drxnt"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_apqhs"), "death", "End", SubResource("AnimationNodeStateMachineTransition_6xpo2")]
+graph_offset = Vector2(35.890575, -58)
 
 [node name="AnimationTree" type="AnimationTree" unique_id=2069699936]
 active = false
 root_node = NodePath(".")
 tree_root = SubResource("AnimationNodeStateMachine_wsc3n")
 anim_player = NodePath("AnimationPlayer")
+parameters/conditions/die = false
+parameters/conditions/do_somthing = false
+parameters/conditions/hurt = false
+parameters/conditions/moving = false
+parameters/conditions/stop_doing = false
 script = ExtResource("1_fx88v")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2123248030]

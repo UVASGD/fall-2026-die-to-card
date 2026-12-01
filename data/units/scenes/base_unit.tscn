@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://dwcrxkxk8np4a" path="res://icon.svg" id="3_i6tik"]
 [ext_resource type="PackedScene" uid="uid://b3yx6xnubrg0e" path="res://combat/unit/intent_display.tscn" id="4_v1ps5"]
 [ext_resource type="Script" uid="uid://bcbasl5emgwx0" path="res://combat/unit/intent_display.gd" id="5_mrl5x"]
+[ext_resource type="AnimationLibrary" uid="uid://dd53kogbc4h23" path="res://assets/animations/libraries/Chip_unit.tres" id="6_xx0tx"]
+[ext_resource type="PackedScene" uid="uid://bfhurlbwoqjdq" path="res://combat/unit/animation.tscn" id="7_va4oc"]
 
 [sub_resource type="Resource" id="Resource_i6tik"]
 script = ExtResource("2_vdcqi")
@@ -26,13 +28,19 @@ unit_data = SubResource("Resource_i6tik")
 select_icon = SubResource("AtlasTexture_mrl5x")
 intent_display = NodePath("IntentDisplay")
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=746202254]
-scale = Vector2(0.22558594, 0.22265624)
-texture = ExtResource("3_i6tik")
-
 [node name="IntentDisplay" parent="." unique_id=1846889741 instance=ExtResource("4_v1ps5")]
 offset_left = 8.0
 offset_top = 14.0
 offset_right = 8.0
 offset_bottom = 14.0
 script = ExtResource("5_mrl5x")
+
+[node name="AnimationTree" parent="." unique_id=2069699936 instance=ExtResource("7_va4oc")]
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="AnimationTree" unique_id=892232546]
+root_node = NodePath("../..")
+libraries/Chip_unit = ExtResource("6_xx0tx")
+
+[node name="Sprite2D" type="Sprite2D" parent="AnimationTree/AnimationPlayer2" unique_id=746202254]
+scale = Vector2(0.22558594, 0.22265624)
+texture = ExtResource("3_i6tik")

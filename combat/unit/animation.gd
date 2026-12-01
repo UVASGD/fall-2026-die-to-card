@@ -1,14 +1,51 @@
 extends AnimationTree
 
+const animation_nodes_names : Array[String] = ["idle","move","hurt","do","death"]
+
 @export var animation_library : AnimationLibrary
+@export var sprite2d : Sprite2D
 @onready var animation_player : AnimationPlayer = $AnimationPlayer
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	active = false
+	sprite2d.reparent.call_deferred(self)
+	await get_tree().process_frame
+
 	animation_player.add_animation_library("new",animation_library)
+
 	active = true
+	var state_machine : AnimationNodeStateMachine = tree_root as AnimationNodeStateMachine
+	if not state_machine:
+		return
+	for i : String in animation_nodes_names:
+		if state_machine.has_node(i):
+			var node= state_machine.get_node(i)
+			if node is AnimationNodeAnimation:
+				change_animation_node(node, i)
+	fix_animation_paths()
+	debug_animation()
+
+func change_animation_node(node : AnimationNode, anim_name : String) -> void:
+	node.animation = "new/" + anim_name
+	
+func fix_animation_paths() -> void:
+	for anim_name in animation_library.get_animation_list():
+		var anim = animation_library.get_animation(anim_name)
+		for i in range(anim.get_track_count()):
+				if anim.track_get_path(i) == NodePath("AnimationTree/AnimationPlayer2/Sprite2D:frame"):anim.track_set_path(i, NodePath("Sprite2D:frame"))
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func debug_animation() -> void:
+	var anim = animation_player.get_animation("new/idle")
+
+	for i in range(anim.get_track_count()):
+		print("Track path: ", anim.track_get_path(i))
+		print("Track enabled: ", anim.track_is_enabled(i))
+
+		for j in range(anim.track_get_key_count(i)):
+			print(
+				"Time: ", anim.track_get_key_time(i, j),
+				" | Value: ", anim.track_get_key_value(i, j)
+			)
