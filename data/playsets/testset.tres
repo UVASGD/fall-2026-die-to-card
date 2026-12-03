@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="Playset" format=3 uid="uid://dgojfsn5wvidh"]
 
 [ext_resource type="Script" uid="uid://p3x30n8fugit" path="res://combat/card/action_card.gd" id="1_m0fat"]
+[ext_resource type="Script" uid="uid://bcjawcoj5h5uk" path="res://combat/unit/card_action.gd" id="2_vo1um"]
 [ext_resource type="Texture2D" uid="uid://dwcrxkxk8np4a" path="res://icon.svg" id="2_w6nvi"]
 [ext_resource type="Script" uid="uid://hrqv03ruca3f" path="res://combat/playset/playset.gd" id="3_vo1um"]
 [ext_resource type="Script" uid="uid://bvoibweo8641m" path="res://combat/unit/unit_data.gd" id="4_xpw42"]
@@ -18,17 +19,6 @@ resource_local_to_scene = true
 script = ExtResource("1_m0fat")
 name = "Strike"
 portrait = SubResource("AtlasTexture_w88wy")
-actions = Dictionary[String, Dictionary]({
-"attack": {
-"diceslot": {
-"dice": null
-},
-"focus": false,
-"intent": 1,
-"text": "Attack for 1 forward",
-"value": 1
-}
-})
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0rfq4"]
 resource_local_to_scene = true
@@ -41,17 +31,6 @@ resource_local_to_scene = true
 script = ExtResource("1_m0fat")
 name = "Guard"
 portrait = SubResource("AtlasTexture_0rfq4")
-actions = Dictionary[String, Dictionary]({
-"defend": {
-"diceslot": {
-"dice": null
-},
-"focus": false,
-"intent": 2,
-"text": "Block 1 damage",
-"value": 1
-}
-})
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_os6nh"]
 resource_local_to_scene = true
@@ -64,17 +43,6 @@ resource_local_to_scene = true
 script = ExtResource("1_m0fat")
 name = "Walk"
 portrait = SubResource("AtlasTexture_os6nh")
-actions = Dictionary[String, Dictionary]({
-"move": {
-"diceslot": {
-"dice": null
-},
-"focus": false,
-"intent": 4,
-"text": "Move 1 forward",
-"value": 1
-}
-})
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_aqwdq"]
 resource_local_to_scene = true
@@ -87,17 +55,6 @@ resource_local_to_scene = true
 script = ExtResource("1_m0fat")
 name = "First-Aid"
 portrait = SubResource("AtlasTexture_aqwdq")
-actions = Dictionary[String, Dictionary]({
-"move": {
-"diceslot": {
-"dice": null
-},
-"focus": false,
-"intent": 3,
-"text": "Heal unit 1",
-"value": 1
-}
-})
 
 [resource]
 script = ExtResource("3_vo1um")

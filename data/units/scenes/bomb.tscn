@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://oehp8wxrgocl" path="res://combat/unit/unit.gd" id="1_n6si7"]
 [ext_resource type="Texture2D" uid="uid://btc1x3whjmbyy" path="res://assets/art/unit/bomb_unit.png" id="2_4eb7n"]
 [ext_resource type="Script" uid="uid://bvoibweo8641m" path="res://combat/unit/unit_data.gd" id="3_ch600"]
-[ext_resource type="Texture2D" uid="uid://dwcrxkxk8np4a" path="res://icon.svg" id="4_xm7ef"]
 [ext_resource type="PackedScene" uid="uid://b3yx6xnubrg0e" path="res://combat/unit/intent_display.tscn" id="5_uqyaf"]
 [ext_resource type="Script" uid="uid://bcbasl5emgwx0" path="res://combat/unit/intent_display.gd" id="6_y5f58"]
 [ext_resource type="PackedScene" uid="uid://bfhurlbwoqjdq" path="res://combat/unit/animation.tscn" id="7_5wkuk"]
@@ -18,9 +17,9 @@ speed = 7
 defense = 7
 metadata/_custom_type_script = "uid://bvoibweo8641m"
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_s83y7"]
-atlas = ExtResource("4_xm7ef")
-region = Rect2(52, 70, 24, 24)
+[sub_resource type="AtlasTexture" id="AtlasTexture_2vu67"]
+atlas = ExtResource("2_4eb7n")
+region = Rect2(0, 0, 32, 36)
 
 [sub_resource type="Animation" id="Animation_e5oj3"]
 length = 0.001
@@ -54,20 +53,32 @@ _data = {
 &"RESET": SubResource("Animation_e5oj3")
 }
 
-[node name="BaseUnit" type="Node2D" unique_id=793741451 node_paths=PackedStringArray("intent_display")]
+[node name="BaseUnit" type="Node2D" unique_id=793741451 node_paths=PackedStringArray("intent_display", "health_display")]
 script = ExtResource("1_n6si7")
 sprite_sheet = ExtResource("2_4eb7n")
 unit_data = SubResource("Resource_i6tik")
-select_icon = SubResource("AtlasTexture_s83y7")
+select_icon = SubResource("AtlasTexture_2vu67")
 intent_display = NodePath("IntentDisplay")
+health_display = NodePath("HealthLabel")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=668082281]
 position = Vector2(-2.87e-42, 0)
+rotation = 6.2831855
 scale = Vector2(0.875, 0.875)
 texture = ExtResource("2_4eb7n")
+flip_h = true
 hframes = 10
 vframes = 10
 frame = 9
+
+[node name="HealthLabel" type="Label" parent="." unique_id=1778128611]
+offset_left = -30.0
+offset_right = -2.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "123"
+horizontal_alignment = 1
 
 [node name="IntentDisplay" parent="." unique_id=1846889741 instance=ExtResource("5_uqyaf")]
 offset_left = 8.0
@@ -76,9 +87,10 @@ offset_right = 8.0
 offset_bottom = 14.0
 script = ExtResource("6_y5f58")
 
-[node name="AnimationTree" parent="." unique_id=2069699936 node_paths=PackedStringArray("sprite2d") instance=ExtResource("7_5wkuk")]
+[node name="AnimationTree" parent="." unique_id=2069699936 node_paths=PackedStringArray("sprite2d", "unit") instance=ExtResource("7_5wkuk")]
 animation_library = ExtResource("8_ybpk7")
 sprite2d = NodePath("../Sprite2D")
+unit = NodePath("..")
 
 [node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=824204779]
 libraries/ = SubResource("AnimationLibrary_8mb7d")
