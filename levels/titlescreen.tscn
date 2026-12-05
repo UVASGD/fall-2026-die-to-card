@@ -1,6 +1,12 @@
 [gd_scene format=3 uid="uid://be8uufjh0lvxv"]
 
 [ext_resource type="Script" uid="uid://utvnkv33m5q0" path="res://levels/level.gd" id="1_5rftn"]
+[ext_resource type="Texture2D" uid="uid://bqy1tdwwgv54n" path="res://assets/art/environment/title.png" id="2_afq10"]
 
 [node name="Titlescreen" type="Node2D" unique_id=1812344765]
 script = ExtResource("1_5rftn")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=270772761]
+position = Vector2(319.99997, 179.99998)
+scale = Vector2(0.13898306, 0.114634134)
+texture = ExtResource("2_afq10")

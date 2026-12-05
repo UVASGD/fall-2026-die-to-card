@@ -30,7 +30,7 @@ var back_highlight_atlas : Dictionary[Vector2,String] = {
 ## for use in draw_terrain(), converting terrain map to visuals
 #Should most certainly be updated to align with newer visuals and tiles
 var tile_atlas : Dictionary[int,Vector2i] = {
-	1 : Vector2i(1,0) #plains (numbers based off of CombatTile.TYPE)
+	1 : Vector2i(0,0) #plains (numbers based off of CombatTile.TYPE)
 }
 
 #region mouse hover highlight management
@@ -109,23 +109,31 @@ func draw_terrain():
 
 #region targeting
 ## targeting an individual cell
-func target_cell(coords : Vector2i) -> Array[Unit]:
-	var target : Unit = unit_grid.get(coords)
+func target_cell(coords : Vector2i) -> Array:
+	var target = unit_grid.get(coords)
+	if grid_size.x <= coords.x:
+		target = "enemy_command"
+	elif coords.x < 0:
+		target = "player_command"
 	return [target]
 
 ## targeting a rectangle about a cell
-func target_rect(rect : Rect2i) -> Array[Unit]:
+func target_rect(rect : Rect2i) -> Array:
 	var targets : Array[Unit]
 	for i in rect.size.x:
 		for j in rect.size.y:
 			var p_unit : Unit = unit_grid.get(rect.position + Vector2i(i,j))
+			if j < 0:
+				targets.append("player_command")
+			elif j >= grid_size.x:
+				targets.append("enemy_command")
 			if p_unit != null:
 				targets.append(p_unit)
 	return targets
 
 ## targeting a cross about a cell
 ## INFO: a radius of 0 means only including the cell it's centered on!
-func target_cross(center : Vector2i, radius : int) -> Array[Unit]:
+func target_cross(center : Vector2i, radius : int) -> Array:
 	var targets : Array[Unit]
 	for i in range(radius):
 		for j in range(4):

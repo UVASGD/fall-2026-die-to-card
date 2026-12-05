@@ -5,14 +5,16 @@
 [ext_resource type="Script" uid="uid://p3x30n8fugit" path="res://combat/card/action_card.gd" id="3_d72sy"]
 
 [sub_resource type="Resource" id="Resource_ac5at"]
+resource_local_to_scene = true
 script = ExtResource("1_xib5g")
 text = "heal self 1"
-args = Array[String](["\"self\"", "\"cell\"", "1", "Vector2i.ZERO"])
+args = ["self", "cell", 1, Vector2i(0, 0)]
 value = 1
 intent_type = 3
 metadata/_custom_type_script = "uid://bcjawcoj5h5uk"
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("3_d72sy")
 name = "Healin"
 portrait = ExtResource("2_e7dmj")

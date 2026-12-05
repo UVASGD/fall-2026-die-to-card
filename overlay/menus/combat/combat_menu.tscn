@@ -31,6 +31,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("5_chr56")
 script = ExtResource("1_x5qjl")
 
 [node name="DiceRiver" type="PanelContainer" parent="." unique_id=1855643069]
@@ -62,6 +63,11 @@ layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_sajfq")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qd50v")
 scroll_horizontal_by_default = true
+[node name="Label" type="Label" parent="DiceRiver/HBoxContainer/PlayerPool" unique_id=462974651]
+modulate = Color(1, 1, 1, 0.16862746)
+layout_mode = 2
+text = "Player Dice"
+horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="DiceRiver/HBoxContainer/PlayerMarginContainer/PlayerPool/ScrollContainer" unique_id=188429296]
 z_index = 99
@@ -76,7 +82,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("2_7xm5a")
 text = "Next
-Turn
+Phase
 "
 
 [node name="EnemyPool" type="PanelContainer" parent="DiceRiver/HBoxContainer" unique_id=627501786]
@@ -84,8 +90,10 @@ custom_minimum_size = Vector2(160, 40)
 layout_mode = 2
 
 [node name="Label" type="Label" parent="DiceRiver/HBoxContainer/EnemyMarginContainer/EnemyPool" unique_id=2117232478]
+[node name="Label" type="Label" parent="DiceRiver/HBoxContainer/EnemyPool" unique_id=2117232478]
+modulate = Color(1, 1, 1, 0.16862746)
 layout_mode = 2
-text = "Enemy Dice Pool"
+text = "Enemy Dice"
 horizontal_alignment = 1
 
 [node name="DiceManager" type="Node" parent="DiceRiver" unique_id=904571539 node_paths=PackedStringArray("dice_drag_layer", "destinations")]
@@ -109,14 +117,6 @@ theme_override_constants/margin_bottom = 40
 custom_minimum_size = Vector2(110, 160)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MarginContainer/PlayerCommand" unique_id=621190906]
-modulate = Color(1, 1, 1, 0.05490196)
-layout_mode = 2
-text = "Player
-Command
-Post"
-horizontal_alignment = 1
-
 [node name="Tooltip" type="RichTextLabel" parent="MarginContainer/PlayerCommand" unique_id=1323290764]
 layout_mode = 2
 script = ExtResource("3_hily0")
@@ -129,8 +129,17 @@ theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 20
 
 [node name="SideSlotMat" type="Panel" parent="MarginContainer/PlayerCommand/SideMargins" unique_id=128131066]
+modulate = Color(1, 1, 1, 0.16862746)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_chr56")
+
+[node name="Label" type="Label" parent="MarginContainer/PlayerCommand" unique_id=621190906]
+modulate = Color(1, 1, 1, 0.05490196)
+layout_mode = 2
+text = "Player
+Command
+Post"
+horizontal_alignment = 1
 
 [node name="MarginContainer2" type="MarginContainer" parent="." unique_id=2143245199]
 layout_mode = 1
@@ -152,6 +161,7 @@ custom_minimum_size = Vector2(110, 160)
 layout_mode = 2
 
 [node name="Label" type="Label" parent="MarginContainer2/EnemyCommand" unique_id=1113887579]
+modulate = Color(1, 1, 1, 0.05490196)
 layout_mode = 2
 text = "Enemy
 Command
@@ -165,13 +175,11 @@ offset_bottom = 49.0
 
 [node name="Reserves" type="Label" parent="PlayerResources" unique_id=2050220610]
 layout_mode = 2
-text = "Reserves: #"
-horizontal_alignment = 1
+text = "R: #"
 
 [node name="Health" type="Label" parent="PlayerResources" unique_id=119129514]
 layout_mode = 2
-text = "Health: ##"
-horizontal_alignment = 1
+text = "H: ##"
 
 [node name="EnemyResources" type="VBoxContainer" parent="." unique_id=1815054956]
 layout_mode = 1
@@ -184,13 +192,13 @@ grow_horizontal = 0
 
 [node name="Reserves" type="Label" parent="EnemyResources" unique_id=1436530853]
 layout_mode = 2
-text = "Reserves: #"
-horizontal_alignment = 1
+text = "R: #"
+horizontal_alignment = 2
 
 [node name="Health" type="Label" parent="EnemyResources" unique_id=1705043099]
 layout_mode = 2
-text = "Health: ##"
-horizontal_alignment = 1
+text = "H: ##"
+horizontal_alignment = 2
 
 [node name="CenterOffset" type="MarginContainer" parent="." unique_id=1262517844]
 visible = false
@@ -261,8 +269,16 @@ hand_curve = SubResource("Curve_310ai")
 rotation_curve = SubResource("Curve_qu814")
 
 [node name="Discard Space" type="PanelContainer" parent="PlayerBar/HBoxContainer" unique_id=300704915]
-custom_minimum_size = Vector2(100, 100)
+custom_minimum_size = Vector2(100, 90)
 layout_mode = 2
+
+[node name="Label" type="Label" parent="PlayerBar/HBoxContainer/Discard Space" unique_id=1144716481]
+modulate = Color(1, 1, 1, 0.16862746)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Trash"
+horizontal_alignment = 1
 
 [node name="DiscardMargin" type="MarginContainer" parent="PlayerBar/HBoxContainer/Discard Space" unique_id=803490158]
 layout_mode = 2
@@ -272,14 +288,6 @@ theme_override_constants/margin_right = 10
 [node name="PlayerDiscardMat" type="Panel" parent="PlayerBar/HBoxContainer/Discard Space/DiscardMargin" unique_id=1516172045]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PlayerBar/HBoxContainer/Discard Space/DiscardMargin" unique_id=1144716481]
-modulate = Color(1, 1, 1, 0.16862746)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-text = "Discard"
-horizontal_alignment = 1
-
 [node name="DESpace" type="PanelContainer" parent="PlayerBar/HBoxContainer" unique_id=563913667]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -287,32 +295,45 @@ size_flags_horizontal = 3
 [node name="PlayerMat" type="Panel" parent="PlayerBar/HBoxContainer/DESpace" unique_id=1078603901]
 layout_mode = 2
 
+[node name="Label" type="Label" parent="PlayerBar/HBoxContainer/DESpace/PlayerMat" unique_id=765335371]
+modulate = Color(1, 1, 1, 0.08235294)
+layout_mode = 0
+offset_top = 60.0
+offset_right = 376.0
+offset_bottom = 76.0
+size_flags_vertical = 8
+text = "Deployment and Command"
+horizontal_alignment = 1
+
 [node name="PlayerHandPos" type="Marker2D" parent="PlayerBar/HBoxContainer/DESpace/PlayerMat" unique_id=1839607493]
 
 [node name="UnitSelection" type="ItemList" parent="PlayerBar/HBoxContainer/DESpace" unique_id=31093666]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 4
+theme = ExtResource("5_chr56")
 allow_reselect = true
 allow_search = false
 max_text_lines = 2
 auto_width = true
 text_overrun_behavior = 0
+wraparound_items = false
 max_columns = 10
 fixed_column_width = 60
 icon_mode = 0
 script = ExtResource("2_x5qjl")
 
-[node name="Label" type="Label" parent="PlayerBar/HBoxContainer/DESpace" unique_id=765335371]
-modulate = Color(1, 1, 1, 0.08235294)
-layout_mode = 2
-size_flags_vertical = 8
-text = "Deployment and Command"
-horizontal_alignment = 1
-
 [node name="DeckSpace" type="PanelContainer" parent="PlayerBar/HBoxContainer" unique_id=1401831956]
-custom_minimum_size = Vector2(100, 100)
+custom_minimum_size = Vector2(100, 90)
 layout_mode = 2
+
+[node name="Label" type="Label" parent="PlayerBar/HBoxContainer/DeckSpace" unique_id=2117810401]
+modulate = Color(1, 1, 1, 0.16862746)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+text = "Deck"
+horizontal_alignment = 1
 
 [node name="DeckMargin" type="MarginContainer" parent="PlayerBar/HBoxContainer/DeckSpace" unique_id=309938773]
 layout_mode = 2
@@ -323,13 +344,33 @@ theme_override_constants/margin_right = 10
 [node name="PlayerDeckMat" type="Panel" parent="PlayerBar/HBoxContainer/DeckSpace/DeckMargin" unique_id=1508265010]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="PlayerBar/HBoxContainer/DeckSpace/DeckMargin" unique_id=2117810401]
-modulate = Color(1, 1, 1, 0.16862746)
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
-text = "Deck"
+[node name="youwin" type="Label" parent="." unique_id=665193592]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_chr56")
+theme_override_font_sizes/font_size = 64
+text = "YOU WIN"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="youlose" type="Label" parent="." unique_id=936745379]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("5_chr56")
+theme_override_font_sizes/font_size = 64
+text = "YOU LOSE"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DiceDragLayer" type="Control" parent="." unique_id=803725447]
 anchors_preset = 0

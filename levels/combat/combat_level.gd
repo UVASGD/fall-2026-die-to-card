@@ -5,6 +5,7 @@ extends Level
 
 @export var combat_grid : CombatGrid
 @export var combat_encounter : CombatEncounter
+@export var enemy_manager : EnemyManager
 
 # prep for combat woo
 func enter():
@@ -20,6 +21,10 @@ func enter():
 	CombatManager.combat_grid.clear_highlight_layer() #as a precaution :)
 	CombatManager.combat_menu.card_manager.load_deck(PlayerData.player_cards)
 	CombatManager.combat_menu.card_manager.shuffle_deck()
+	enemy_manager.prep_enemy(combat_encounter.enemy_playset.deck,combat_encounter.enemy_playset.units,[])
+	CombatManager.enemy_health = combat_encounter.enemy_health
+	CombatManager.enemy_difficulty = combat_encounter.enemy_difficulty
+	CombatManager.enemy_reserves_max = combat_encounter.enemy_reserves
 	CombatManager.in_combat = true
 
 func exit():
