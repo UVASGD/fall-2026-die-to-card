@@ -193,7 +193,7 @@ func enemy_deploy(map_pos : Vector2, unit : Unit) -> bool:
 			if unit.unit_data.cost > enemy_reserves:
 				assert(unit.unit_data.cost < enemy_reserves,"enemy tried placing unit that cost too much, this should not happen!")
 			else:
-				var success : bool = combat_grid.move_unit(unit,map_pos,true)
+				var success : bool = combat_grid.deploy_unit(unit,map_pos)
 				if !success:
 					assert(success,"enemy unit failed to place (move_unit failed), this should not happen!")
 				else:
