@@ -41,7 +41,7 @@ var in_combat : bool = false:
 		in_combat = value
 
 #region player_values
-var player_reserves : int = 3:
+var player_reserves : int = 80:
 	set(value):
 		player_reserves = value
 		player_reserves_changed.emit(value)

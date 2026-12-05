@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://bjwluvihrjdae"]
+
+[ext_resource type="Script" uid="uid://oehp8wxrgocl" path="res://combat/unit/unit.gd" id="1_jma1k"]
+[ext_resource type="Script" uid="uid://bvoibweo8641m" path="res://combat/unit/unit_data.gd" id="3_v78rd"]
+[ext_resource type="PackedScene" uid="uid://b3yx6xnubrg0e" path="res://combat/unit/intent_display.tscn" id="4_rndrf"]
+[ext_resource type="Texture2D" uid="uid://cnbd0bl0y15ll" path="res://assets/art/unit/defense_pip_sheet.png" id="4_v78rd"]
+[ext_resource type="Script" uid="uid://bcbasl5emgwx0" path="res://combat/unit/intent_display.gd" id="5_8uu41"]
+[ext_resource type="PackedScene" uid="uid://bfhurlbwoqjdq" path="res://combat/unit/animation.tscn" id="6_x3ksf"]
+[ext_resource type="AnimationLibrary" uid="uid://bffdlxynm148j" path="res://assets/animations/libraries/defense.tres" id="9_rndrf"]
+
+[sub_resource type="Resource" id="Resource_i6tik"]
+resource_local_to_scene = true
+script = ExtResource("3_v78rd")
+unit_uid = "uid://b0c8ob13otbsf"
+name = "base"
+max_health = 7
+speed = 7
+defense = 7
+metadata/_custom_type_script = "uid://bvoibweo8641m"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1cf7e"]
+atlas = ExtResource("4_v78rd")
+region = Rect2(110, 179, 31, 37)
+
+[sub_resource type="Animation" id="Animation_8uu41"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [57]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x3ksf"]
+_data = {
+&"RESET": SubResource("Animation_8uu41")
+}
+
+[node name="BaseUnit" type="Node2D" unique_id=793741451 node_paths=PackedStringArray("intent_display", "health_display")]
+script = ExtResource("1_jma1k")
+sprite_sheet = ExtResource("4_v78rd")
+unit_data = SubResource("Resource_i6tik")
+select_icon = SubResource("AtlasTexture_1cf7e")
+intent_display = NodePath("IntentDisplay")
+health_display = NodePath("HealthLabel")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=746202254]
+position = Vector2(1, 0)
+texture = ExtResource("4_v78rd")
+hframes = 8
+vframes = 8
+frame = 57
+
+[node name="HealthLabel" type="Label" parent="." unique_id=462204342]
+offset_left = -30.0
+offset_right = -2.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "123"
+horizontal_alignment = 1
+
+[node name="IntentDisplay" parent="." unique_id=1846889741 instance=ExtResource("4_rndrf")]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("5_8uu41")
+
+[node name="AnimationTree" parent="." unique_id=2069699936 node_paths=PackedStringArray("sprite2d", "unit") instance=ExtResource("6_x3ksf")]
+animation_library = ExtResource("9_rndrf")
+sprite2d = NodePath("../Sprite2D")
+unit = NodePath("..")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=534577133]
+libraries/ = SubResource("AnimationLibrary_x3ksf")
+libraries/defense = ExtResource("9_rndrf")

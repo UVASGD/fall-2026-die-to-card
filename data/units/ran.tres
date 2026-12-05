@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://mbp24qbrgl03"]
+
+[ext_resource type="Script" uid="uid://bcjawcoj5h5uk" path="res://combat/unit/card_action.gd" id="1_4rvb3"]
+[ext_resource type="Script" uid="uid://bvoibweo8641m" path="res://combat/unit/unit_data.gd" id="2_670k5"]
+
+[sub_resource type="Resource" id="Resource_a31kp"]
+script = ExtResource("1_4rvb3")
+text = "schmovin"
+value = 1
+intent_type = 4
+metadata/_custom_type_script = "uid://bcjawcoj5h5uk"
+
+[resource]
+script = ExtResource("2_670k5")
+unit_uid = "uid://bjwluvihrjdae"
+name = "range"
+max_health = 5
+speed = 1
+defense = 2
+luck = 0.2
+auto_action = SubResource("Resource_a31kp")
+cost = 3
+metadata/_custom_type_script = "uid://bvoibweo8641m"

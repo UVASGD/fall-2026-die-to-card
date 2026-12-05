@@ -9,8 +9,11 @@
 [ext_resource type="Script" uid="uid://bvoibweo8641m" path="res://combat/unit/unit_data.gd" id="7_qyv12"]
 [ext_resource type="Resource" uid="uid://dbj37qa83hwv" path="res://data/units/bomb.tres" id="8_csasq"]
 [ext_resource type="Resource" uid="uid://y47uhx8x0j77" path="res://data/units/chip.tres" id="9_y110m"]
+[ext_resource type="Resource" uid="uid://dyoksqqbpedo7" path="res://data/units/mel.tres" id="10_y110m"]
+[ext_resource type="Resource" uid="uid://mbp24qbrgl03" path="res://data/units/ran.tres" id="11_wjhm8"]
+[ext_resource type="Resource" uid="uid://dyjhnhex8qs6v" path="res://data/units/def.tres" id="12_ak8in"]
 
 [resource]
 script = ExtResource("6_o8fnd")
-units = Array[ExtResource("7_qyv12")]([ExtResource("8_csasq"), ExtResource("9_y110m")])
+units = Array[ExtResource("7_qyv12")]([ExtResource("8_csasq"), ExtResource("9_y110m"), ExtResource("10_y110m"), ExtResource("11_wjhm8"), ExtResource("12_ak8in")])
 deck = Array[ExtResource("1_yic5s")]([ExtResource("2_csasq"), ExtResource("2_csasq"), ExtResource("2_csasq"), ExtResource("2_csasq"), ExtResource("3_y110m"), ExtResource("3_y110m"), ExtResource("3_y110m"), ExtResource("3_y110m"), ExtResource("4_wjhm8"), ExtResource("4_wjhm8"), ExtResource("5_ak8in"), ExtResource("5_ak8in"), ExtResource("5_ak8in"), ExtResource("5_ak8in"), ExtResource("5_ak8in"), ExtResource("5_ak8in")])
