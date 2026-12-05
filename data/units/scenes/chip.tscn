@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://c1k4qdu57wc08"]
+
+[ext_resource type="Script" uid="uid://oehp8wxrgocl" path="res://combat/unit/unit.gd" id="1_2cv23"]
+[ext_resource type="Texture2D" uid="uid://cihmvd7elv642" path="res://assets/art/unit/chip_sprite.png" id="2_eg3r2"]
+[ext_resource type="Script" uid="uid://bvoibweo8641m" path="res://combat/unit/unit_data.gd" id="3_cm03w"]
+[ext_resource type="Texture2D" uid="uid://dwcrxkxk8np4a" path="res://icon.svg" id="4_8hx0e"]
+[ext_resource type="PackedScene" uid="uid://b3yx6xnubrg0e" path="res://combat/unit/intent_display.tscn" id="5_0t2c0"]
+[ext_resource type="Script" uid="uid://bcbasl5emgwx0" path="res://combat/unit/intent_display.gd" id="6_ge3js"]
+[ext_resource type="PackedScene" uid="uid://bfhurlbwoqjdq" path="res://combat/unit/animation.tscn" id="7_hdwwk"]
+[ext_resource type="AnimationLibrary" uid="uid://dd53kogbc4h23" path="res://assets/animations/libraries/Chip_unit.tres" id="8_4gk4u"]
+
+[sub_resource type="Resource" id="Resource_i6tik"]
+script = ExtResource("3_cm03w")
+unit_uid = "uid://b0c8ob13otbsf"
+name = "base"
+max_health = 7
+speed = 7
+defense = 7
+metadata/_custom_type_script = "uid://bvoibweo8641m"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrl5x"]
+atlas = ExtResource("4_8hx0e")
+region = Rect2(52, 70, 24, 24)
+
+[sub_resource type="Animation" id="Animation_e5oj3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [9]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:self_modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8mb7d"]
+_data = {
+&"RESET": SubResource("Animation_e5oj3")
+}
+
+[node name="BaseUnit" type="Node2D" unique_id=793741451 node_paths=PackedStringArray("intent_display")]
+script = ExtResource("1_2cv23")
+sprite_sheet = ExtResource("2_eg3r2")
+unit_data = SubResource("Resource_i6tik")
+select_icon = SubResource("AtlasTexture_mrl5x")
+intent_display = NodePath("IntentDisplay")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=668082281]
+position = Vector2(-1.3552527e-20, -3.5527137e-15)
+scale = Vector2(0.875, 0.875)
+texture = ExtResource("2_eg3r2")
+hframes = 12
+frame = 9
+
+[node name="IntentDisplay" parent="." unique_id=1846889741 instance=ExtResource("5_0t2c0")]
+offset_left = 8.0
+offset_top = 14.0
+offset_right = 8.0
+offset_bottom = 14.0
+script = ExtResource("6_ge3js")
+
+[node name="AnimationTree" parent="." unique_id=2069699936 node_paths=PackedStringArray("sprite2d") instance=ExtResource("7_hdwwk")]
+animation_library = ExtResource("8_4gk4u")
+sprite2d = NodePath("../Sprite2D")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=824204779]
+libraries/ = SubResource("AnimationLibrary_8mb7d")
+libraries/Chip_unit = ExtResource("8_4gk4u")

@@ -20,9 +20,9 @@ func _ready() -> void:
 #Displays the intent type and value \_("/)_/
 func display_intent(intent_type : Unit.INTENT_TYPE, value : int):
 	var new_intent : IntentDisplay = intent_scene.instantiate()
-	new_intent.set_intent(intent_type,value)
-	intent_stack.append(intent_type)
 	v_box.add_child(new_intent)
+	new_intent.set_intent(intent_type,value)
+	intent_stack.append(new_intent)
 
 #Removes first found intent of designated type and value from intent stack
 #why is this a thing
