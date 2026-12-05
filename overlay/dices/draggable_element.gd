@@ -2,7 +2,7 @@
 extends Control
 
 @export var drag_layer: Control
-@export var destinations: Array[Control] = []
+@export var destinations: Array[Control] = [] ### change to make dependent on parent destinations
 
 var dragging := false
 var drag_offset := Vector2.ZERO

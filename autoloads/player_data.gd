@@ -6,7 +6,7 @@ extends Node
 
 var player_units : Array[UnitData] = []
 var player_cards : Array[ActionCard] = []
-var player_dice : Array[String] = [] #TODO: make dice when dice make
+var player_dice : Array[Die] = [] #TODO: make dice when dice make
 
 var reserves_max : int = 3
 var health_max : int = 10
