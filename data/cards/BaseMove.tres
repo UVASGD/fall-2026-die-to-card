@@ -20,7 +20,6 @@ filter_clip = true
 script = ExtResource("3_wyhfw")
 name = "MOVE"
 portrait = SubResource("AtlasTexture_hehyl")
-card_class = 0
 actions = Dictionary[String, ExtResource("1_aufy0")]({
 "Move": SubResource("Resource_s5h35")
 })

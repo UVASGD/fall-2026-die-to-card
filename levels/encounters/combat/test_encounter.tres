@@ -8,6 +8,7 @@
 script = ExtResource("1_85kyv")
 terrain_map = ExtResource("2_u6tjp")
 enemy_playset = ExtResource("1_uxbik")
-enemy_health = 20
+enemy_difficulty = 0.5
+enemy_reserves = 5
 type = 0
 metadata/_custom_type_script = "uid://buuuhklescd24"

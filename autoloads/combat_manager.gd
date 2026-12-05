@@ -37,6 +37,7 @@ var in_combat : bool = false:
 			phase_change.connect(_phase_change)
 		if !value:
 			set_phase(PHASE.NONE)
+			PlayerData.health = player_health
 		else:
 			start_combat()
 		in_combat = value
@@ -62,6 +63,8 @@ var enemy_health : int = 10:
 	set(value):
 		enemy_health = max(0,value)
 		enemy_health_changed.emit(enemy_health)
+var enemy_reserves_max : int = 10
+var enemy_difficulty : float = 0.5
 #endregion
 
 var selected_dice : Control = null  #TODO: Fix this (when I get to it)
@@ -94,8 +97,7 @@ func _input(event: InputEvent) -> void:
 func start_combat():
 	player_health = PlayerData.health
 	player_reserves = PlayerData.reserves_max
-	enemy_reserves = combat_level.enemy_manager.enemy_reserves_max
-	enemy_health = combat_level.enemy_manager.enemy_health_max
+	enemy_reserves = enemy_reserves_max
 
 ## call this to move the phase along organically
 func progress_phase():
@@ -125,6 +127,8 @@ func set_phase(phase : PHASE):
 func _phase_change(new_phase : PHASE):
 	match new_phase:
 		PHASE.DEPLOY:
+			enemy_reserves += 3
+			player_reserves += 3
 			combat_level.enemy_manager.enact_deploy()
 			combat_menu.unit_selection.visible = true
 			combat_grid.mouse_highlight = true
@@ -179,6 +183,9 @@ func enemy_deploy(map_pos : Vector2, unit : Unit) -> bool:
 				if !success:
 					assert(success,"enemy unit failed to place (move_unit failed), this should not happen!")
 				else:
+					enemy_reserves -= unit.unit_data.cost
+					prints(unit,unit.unit_data)
+					prints(unit.unit_data.cost,unit.unit_data.max_health)
 					return true
 		else:
 			assert(unit != null,"enemy provided null unit, this should not happen")

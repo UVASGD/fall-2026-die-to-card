@@ -10,17 +10,27 @@ extends Overlay
 @onready var player_reserves_display: Label = $PlayerResources/Reserves
 @onready var player_health_display: Label = $PlayerResources/Health
 @onready var card_manager: CombatActionCardManager = $PlayerBar/HBoxContainer/CardManager
+@onready var enemy_reserves_display: Label = $EnemyResources/Reserves
+@onready var enemy_health_display: Label = $EnemyResources/Health
 
 # player health and resources
 func _ready():
 	CombatManager.player_health_changed.connect(update_player_health)
-	CombatManager.player_reserves_changed.connect(update_reserves)
+	CombatManager.player_reserves_changed.connect(update_player_reserves)
+	CombatManager.enemy_health_changed.connect(update_enemy_health)
+	CombatManager.enemy_reserves_changed.connect(update_enemy_reserves)
 
 # these functions are currently barebones;
 # going to expand them when player resources are more fleshed out
 func update_player_health(value : int):
 	player_health_display.text = "Health: %s" % value
 
-func update_reserves(value : int):
+func update_player_reserves(value : int):
 	player_reserves_display.text = "Reserves: %s" % value
 	unit_selection.check_affordable()
+
+func update_enemy_health(value: int):
+	enemy_health_display.text = "Health: %s" % value
+
+func update_enemy_reserves(value: int):
+	enemy_reserves_display.text = "Reserves: %s" % value
