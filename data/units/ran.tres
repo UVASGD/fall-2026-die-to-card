@@ -5,14 +5,15 @@
 
 [sub_resource type="Resource" id="Resource_a31kp"]
 script = ExtResource("1_4rvb3")
-text = "schmovin"
+text = "pipBullet"
+args = ["all", "square", Vector2i(4, 1), Vector2i(0, 0)]
 value = 1
-intent_type = 4
+intent_type = 1
 metadata/_custom_type_script = "uid://bcjawcoj5h5uk"
 
 [resource]
 script = ExtResource("2_670k5")
-unit_uid = "uid://bjwluvihrjdae"
+unit_uid = "uid://y4bdxaypy47"
 name = "range"
 max_health = 5
 speed = 1

@@ -1,8 +1,8 @@
 extends Overlay
 
-var char1 = ['testing', 'put thing here, trust', 20, 300, 'uid://w0jt5mmwa43t'] 
-var char2 = ['joe2', 'she\'s the beast: Cards 13-24', 15, 4, 'res://data/playsets/char2set.tres']
-var char3 = ['joe3', 'they\'s the bone: Cards 25-36', 10, 5, 'res://data/playsets/char3set.tres']
+var char1 = ['chillguy', 'just a chill guy with nothing to lose', 1, 25, 'uid://c1w8l4avfuemi'] 
+var char2 = ['pip Withc', 'she\'s  user of the pips: Cards 13-24', 15, 4, 'uid://cpre5y56atx8c']
+var char3 = ['Bomb Guy', 'guy with a hot head and mayby deadly', 10, 5, 'uid://bm8fjd6gm3yce']
 var selectChar = char1
 
 func enter():

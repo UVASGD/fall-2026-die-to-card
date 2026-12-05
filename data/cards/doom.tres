@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ActionCard" format=3 uid="uid://c3s7b877lwu27"]
+
+[ext_resource type="Script" uid="uid://bcjawcoj5h5uk" path="res://combat/unit/card_action.gd" id="1_65fxw"]
+[ext_resource type="Texture2D" uid="uid://codtahkiika87" path="res://assets/art/card_portraits/boom.png" id="2_65fxw"]
+[ext_resource type="Script" uid="uid://p3x30n8fugit" path="res://combat/card/action_card.gd" id="3_4wph6"]
+
+[sub_resource type="Resource" id="Resource_ac5at"]
+resource_local_to_scene = true
+script = ExtResource("1_65fxw")
+text = "may all that stand turn to dust"
+args = ["all", "square", Vector2i(141, 150), Vector2i(-1, -1)]
+value = 1
+intent_type = 1
+metadata/_custom_type_script = "uid://bcjawcoj5h5uk"
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("3_4wph6")
+name = "BEAM"
+portrait = ExtResource("2_65fxw")
+actions = Dictionary[String, ExtResource("1_65fxw")]({
+"attack": SubResource("Resource_ac5at")
+})

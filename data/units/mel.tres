@@ -5,19 +5,20 @@
 
 [sub_resource type="Resource" id="Resource_a31kp"]
 script = ExtResource("1_tnqib")
-text = "schmovin"
+text = "pipSlap"
+args = ["enemy", "square", Vector2i(1, 1), Vector2i(0, 0)]
 value = 1
-intent_type = 4
+intent_type = 1
 metadata/_custom_type_script = "uid://bcjawcoj5h5uk"
 
 [resource]
 script = ExtResource("2_iv20x")
 unit_uid = "uid://w6m7pxwkbt43"
 name = "melee"
-max_health = 5
+max_health = 3
 speed = 1
 defense = 2
 luck = 0.2
 auto_action = SubResource("Resource_a31kp")
-cost = 3
+cost = 2
 metadata/_custom_type_script = "uid://bvoibweo8641m"

@@ -8,7 +8,7 @@
 resource_local_to_scene = true
 script = ExtResource("1_o0ip1")
 text = "attack forward 1"
-args = ["enemy", "cell", 1, Vector2i(0, 0)]
+args = ["all", "cell", 1, Vector2i(10, 0)]
 value = 1
 intent_type = 1
 metadata/_custom_type_script = "uid://bcjawcoj5h5uk"
@@ -16,7 +16,7 @@ metadata/_custom_type_script = "uid://bcjawcoj5h5uk"
 [resource]
 resource_local_to_scene = true
 script = ExtResource("3_ausec")
-name = "Attackin"
+name = "BEAM"
 portrait = ExtResource("2_rk70c")
 actions = Dictionary[String, ExtResource("1_o0ip1")]({
 "attack": SubResource("Resource_ac5at")

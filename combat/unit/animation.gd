@@ -34,16 +34,8 @@ func _ready() -> void:
 
 	fix_animation_paths()
 	
-	debug_animation()
 	
-	print("Unit position: ", get_parent().global_position)
-	print("Sprite position: ", sprite2d.global_position)
-	print("Sprite local position: ", sprite2d.position)
-	print("Modulate: ", sprite2d.modulate)
-	print("Self modulate: ", sprite2d.self_modulate)
-	print("Region enabled: ", sprite2d.region_enabled)
-	print("Z index: ", sprite2d.z_index)
-	
+
 	animation_player.clear_caches()
 	clear_caches()
 

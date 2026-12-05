@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ActionCard" format=3 uid="uid://7rxuolqy725o"]
+
+[ext_resource type="Script" uid="uid://bcjawcoj5h5uk" path="res://combat/unit/card_action.gd" id="1_5rv1n"]
+[ext_resource type="Texture2D" uid="uid://c3i86qw5w4mn6" path="res://assets/art/card_portraits/circleslash.png" id="2_5rv1n"]
+[ext_resource type="Script" uid="uid://p3x30n8fugit" path="res://combat/card/action_card.gd" id="3_ieo5g"]
+
+[sub_resource type="Resource" id="Resource_ac5at"]
+resource_local_to_scene = true
+script = ExtResource("1_5rv1n")
+text = "nothing will phase you"
+args = ["all", "square", Vector2i(134, 131), Vector2i(-1, -1)]
+value = 1
+intent_type = 2
+metadata/_custom_type_script = "uid://bcjawcoj5h5uk"
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("3_ieo5g")
+name = "low cortosol"
+portrait = ExtResource("2_5rv1n")
+actions = Dictionary[String, ExtResource("1_5rv1n")]({
+"attack": SubResource("Resource_ac5at")
+})
