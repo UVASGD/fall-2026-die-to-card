@@ -61,9 +61,6 @@ var selected_dice : Control = null  #TODO: Fix this
 #TODO: mouseovers show up tooltip with tile + unit data
 func _input(event: InputEvent) -> void:
 	if in_combat:
-		if event is InputEventKey:
-			if event.is_action_released("debug"):
-				progress_phase()
 		if event is InputEventMouseButton:
 			if event.pressed:
 				if event.button_index == MOUSE_BUTTON_LEFT:
@@ -78,7 +75,7 @@ func _input(event: InputEvent) -> void:
 							var unit : Unit = combat_grid.unit_grid.get(map_pos)
 							if unit != null:
 								combat_menu.card_manager.command_unit(unit)
-
+		
 #region phase_transition
 
 ## basically the init function for combat, but it starts from setting in_combat
