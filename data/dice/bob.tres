@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DiceData" format=3 uid="uid://bj8wd5ws68cov"]
+
+[ext_resource type="Script" uid="uid://ofjwg147np5c" path="res://data/dice.gd" id="1_7in0o"]
+
+[resource]
+script = ExtResource("1_7in0o")
+metadata/_custom_type_script = "uid://ofjwg147np5c"

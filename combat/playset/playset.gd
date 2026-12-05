@@ -5,4 +5,4 @@ extends Resource
 
 @export var units : Array[UnitData] = []
 @export var deck : Array[ActionCard] = []
-@export var dice : Array[Die] = [] #TODO: replace when make dice
+@export var dice : Array[DiceData] = [] #TODO: replace when make dice

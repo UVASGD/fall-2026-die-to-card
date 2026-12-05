@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://b4720mj7xepuf"]
 
 [ext_resource type="Script" uid="uid://dyea75yddwhtg" path="res://overlay/menus/combat/combat_menu.gd" id="1_x5qjl"]
+[ext_resource type="Script" uid="uid://b1uir1m3n0nqi" path="res://overlay/menus/combat/dice_manager.gd" id="2_7xm5a"]
 [ext_resource type="Script" uid="uid://niohug5vhf6x" path="res://overlay/menus/combat/card_manager.gd" id="2_30mjt"]
 [ext_resource type="Script" uid="uid://b3w4nbnl71wm1" path="res://overlay/menus/combat/unit_selection.gd" id="2_x5qjl"]
 [ext_resource type="Script" uid="uid://dfsnd7wkofwqn" path="res://overlay/menus/combat/tooltip.gd" id="3_hily0"]
 [ext_resource type="Theme" uid="uid://b580btorccrsm" path="res://assets/ui/base_theme.tres" id="5_chr56"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sajfq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qd50v"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_chr56"]
 
@@ -41,23 +46,42 @@ grow_horizontal = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="DiceRiver" unique_id=1883693227]
 layout_mode = 2
 
-[node name="PlayerPool" type="PanelContainer" parent="DiceRiver/HBoxContainer" unique_id=257565817]
+[node name="PlayerMarginContainer" type="MarginContainer" parent="DiceRiver/HBoxContainer" unique_id=515182447]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="PlayerPool" type="PanelContainer" parent="DiceRiver/HBoxContainer/PlayerMarginContainer" unique_id=257565817]
 custom_minimum_size = Vector2(160, 40)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="DiceRiver/HBoxContainer/PlayerPool" unique_id=462974651]
+[node name="ScrollContainer" type="ScrollContainer" parent="DiceRiver/HBoxContainer/PlayerMarginContainer/PlayerPool" unique_id=995609352]
 layout_mode = 2
-text = "Player Dice Pool"
-horizontal_alignment = 1
+theme_override_styles/panel = SubResource("StyleBoxEmpty_sajfq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_qd50v")
+scroll_horizontal_by_default = true
 
-[node name="EnemyPool" type="PanelContainer" parent="DiceRiver/HBoxContainer" unique_id=627501786]
+[node name="HBoxContainer" type="HBoxContainer" parent="DiceRiver/HBoxContainer/PlayerMarginContainer/PlayerPool/ScrollContainer" unique_id=188429296]
+z_index = 99
+layout_mode = 2
+
+[node name="EnemyMarginContainer" type="MarginContainer" parent="DiceRiver/HBoxContainer" unique_id=1754835277]
+layout_mode = 2
+
+[node name="EnemyPool" type="PanelContainer" parent="DiceRiver/HBoxContainer/EnemyMarginContainer" unique_id=627501786]
 custom_minimum_size = Vector2(160, 40)
 layout_mode = 2
 
-[node name="Label" type="Label" parent="DiceRiver/HBoxContainer/EnemyPool" unique_id=2117232478]
+[node name="Label" type="Label" parent="DiceRiver/HBoxContainer/EnemyMarginContainer/EnemyPool" unique_id=2117232478]
 layout_mode = 2
 text = "Enemy Dice Pool"
 horizontal_alignment = 1
+
+[node name="DiceManager" type="Node" parent="DiceRiver" unique_id=904571539 node_paths=PackedStringArray("dice_drag_layer", "destinations")]
+script = ExtResource("2_7xm5a")
+dice_drag_layer = NodePath("../../DiceDragLayer")
+destinations = [NodePath("../../PlayerResources"), NodePath("../../MarginContainer2"), NodePath("../../MarginContainer"), NodePath("../../EnemyResources"), NodePath("../../PlayerBar")]
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1661193295]
 layout_mode = 1
@@ -296,6 +320,11 @@ size_flags_horizontal = 4
 size_flags_vertical = 8
 text = "Deck"
 horizontal_alignment = 1
+
+[node name="DiceDragLayer" type="Control" parent="." unique_id=803725447]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [connection signal="pressed" from="CenterOffset/VBoxContainer/SelectConfirmButton" to="PlayerBar/HBoxContainer/CardManager" method="_on_select_confirm_button_pressed"]
 [connection signal="item_selected" from="PlayerBar/HBoxContainer/DESpace/UnitSelection" to="PlayerBar/HBoxContainer/DESpace/UnitSelection" method="_on_item_selected"]

@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bxwmuxd4haroi"]
+
+[ext_resource type="Script" uid="uid://b1ynm8vhfrhae" path="res://data/dice_object.gd" id="1_lowrt"]
+[ext_resource type="PackedScene" uid="uid://cl5wt7gj7gmuj" path="res://overlay/dices/draggable_element.tscn" id="2_lowrt"]
+
+[node name="Dice" type="Control" unique_id=1674426018]
+modulate = Color(1.353256, 1.353256, 1.353256, 1)
+z_index = 100
+z_as_relative = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lowrt")
+
+[node name="draggable_element" parent="." unique_id=1394648207 instance=ExtResource("2_lowrt")]
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+
+[node name="Node" type="Node" parent="." unique_id=532885783]

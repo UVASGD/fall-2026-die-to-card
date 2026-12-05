@@ -232,4 +232,5 @@ func highlight_tile(coords : Vector2i, type : String):
 #endregion
 
 func _process(delta: float) -> void:
-	print(target_cell(Vector2i(0,0)))
+	pass
+	#print("Troop at 0, 0.", target_cell(Vector2i(0,0)))

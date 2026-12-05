@@ -10,6 +10,8 @@ extends Overlay
 @onready var player_reserves_display: Label = $PlayerResources/Reserves
 @onready var player_health_display: Label = $PlayerResources/Health
 @onready var card_manager: CombatActionCardManager = $PlayerBar/HBoxContainer/CardManager
+@onready var dice_manager: CombatDiceManager = $DiceRiver/DiceManager
+
 
 # player health and resources
 func _ready():

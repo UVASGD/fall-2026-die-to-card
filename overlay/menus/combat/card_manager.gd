@@ -312,6 +312,10 @@ func select_card(selected : ActionCardDisplay):
 				player_hand.erase(selected)
 				_update_hand()
 				_update_select_spread()
+				# designates the button as the dice slot because
+				# there's a button in the card vvv \_("/)_/ vvv
+				
+			
 				#TODO: insert diceslot filling stuff RIGHT HERE!
 				#
 			else:

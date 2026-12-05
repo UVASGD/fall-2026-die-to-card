@@ -4,8 +4,12 @@ extends Control
 @export var drag_layer: Control
 @export var destinations: Array[Control] = [] ### change to make dependent on parent destinations
 
+
+var disabled = false;
 var dragging := false
 var drag_offset := Vector2.ZERO
+var original_position := Vector2.ZERO
+var original_z_index: int
 
 var original_parent: Node
 var original_index: int
@@ -13,19 +17,27 @@ var original_index: int
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
+	original_index = get_index()
+	original_parent = get_parent().get_parent()
 
+func reparent_parent(dest,keep_global_transform):
+	get_parent().reparent(dest,keep_global_transform)
 
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 			start_drag()
 			accept_event()
+			print("draggable has been clicked!")
 
 
 func _input(event: InputEvent) -> void:
 	if dragging and event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 			finish_drag()
+			print("the draggable was dropped")
+			print(get_parent().get_parent())
+			print(get_parent().get_parent().get_children())
 
 
 func _process(_delta: float) -> void:
@@ -33,20 +45,26 @@ func _process(_delta: float) -> void:
 		global_position = get_global_mouse_position() - drag_offset
 
 
-func start_drag() -> void:
-	if drag_layer == null or destinations.is_empty():
-		push_error("Assign DragLayer and at least one Destination.")
-		return
-
+func start_drag() -> bool:
+	if disabled: 
+		print("no touchy... [draggable_element.gd: 40]")
+		return false
+	if drag_layer == null:
+		push_error("Assign DragLayer.")
+		return false
+	if destinations.is_empty():
+		push_error("Assign at least one Destination.")
+		return false
+	print("after. now dragging = true")
 	dragging = true
 
-	original_parent = get_parent()
-	original_index = get_index()
-
 	drag_offset = get_global_mouse_position() - global_position
-
-	reparent(drag_layer, true)
+	original_position = position
+	original_z_index = z_index
+	
+	reparent_parent(drag_layer, true)
 	z_index = 100
+	return true
 
 
 func finish_drag() -> void:
@@ -67,18 +85,19 @@ func finish_drag() -> void:
 					break
 
 	if target_slot:
-		reparent(target_slot, false)
+		reparent_parent(target_slot, false)
 		position = Vector2.ZERO
 		z_index = 0
 		
 	else:
-		reparent(original_parent, false)
+		reparent_parent(original_parent, false)
 		print("Could not finding specific slot matched")
-
+		position = original_position
+		z_index = original_z_index
+		
 		original_parent.move_child(
-			self,
+			get_parent(),
 			mini(original_index, original_parent.get_child_count() - 1)
 		)
 
-		z_index = 0
 		print("Element returned to its original position.")

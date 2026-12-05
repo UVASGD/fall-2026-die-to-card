@@ -4,9 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://va0w1naaavr5" path="res://assets/art/demo art/wooden-bg-mk1.png" id="2_8gudo"]
 [ext_resource type="Texture2D" uid="uid://c6vfhlosl8uv7" path="res://assets/art/demo art/elevator.png" id="3_buf8m"]
 [ext_resource type="Script" uid="uid://lsfa4je05wdy" path="res://overlay/menus/scroll_container.gd" id="4_p6eu8"]
-[ext_resource type="PackedScene" uid="uid://cl5wt7gj7gmuj" path="res://overlay/dices/draggable_element.tscn" id="4_shjnf"]
 [ext_resource type="Texture2D" uid="uid://dwcrxkxk8np4a" path="res://icon.svg" id="5_p6eu8"]
 [ext_resource type="FontFile" uid="uid://cwo45cd0i7is2" path="res://assets/ui/fonts/PixelOperator8.ttf" id="5_shjnf"]
+[ext_resource type="PackedScene" uid="uid://bxwmuxd4haroi" path="res://data/dice.tscn" id="5_xmxqa"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_8mpmi"]
 font = ExtResource("5_shjnf")
@@ -50,40 +50,14 @@ theme_override_constants/h_separation = 65
 theme_override_constants/v_separation = 65
 columns = 2
 
-[node name="draggable_element20" parent="ScrollContainer/Grid" unique_id=1797756747 instance=ExtResource("4_shjnf")]
+[node name="Dice" parent="ScrollContainer/Grid" unique_id=1674426018 instance=ExtResource("5_xmxqa")]
 layout_mode = 2
 
-[node name="draggable_element21" parent="ScrollContainer/Grid" unique_id=1044146247 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element22" parent="ScrollContainer/Grid" unique_id=286073170 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element23" parent="ScrollContainer/Grid" unique_id=1577353003 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element24" parent="ScrollContainer/Grid" unique_id=1798183419 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element25" parent="ScrollContainer/Grid" unique_id=1069858055 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element26" parent="ScrollContainer/Grid" unique_id=1970306367 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element27" parent="ScrollContainer/Grid" unique_id=226829853 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element40" parent="ScrollContainer/Grid" unique_id=762829563 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element41" parent="ScrollContainer/Grid" unique_id=138629646 instance=ExtResource("4_shjnf")]
-layout_mode = 2
-
-[node name="draggable_element42" parent="ScrollContainer/Grid" unique_id=1070660343 instance=ExtResource("4_shjnf")]
+[node name="Dice2" parent="ScrollContainer/Grid" unique_id=550159434 instance=ExtResource("5_xmxqa")]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="." unique_id=920300268]
+texture_filter = 1
 layout_mode = 0
 offset_left = 406.0
 offset_top = 9.0
@@ -144,3 +118,11 @@ offset_right = 40.0
 offset_bottom = 40.0
 texture = ExtResource("5_p6eu8")
 expand_mode = 1
+
+[node name="TextureButton" type="TextureButton" parent="DiceSlots" unique_id=1636518102]
+layout_mode = 0
+offset_left = -195.0
+offset_top = -77.0
+offset_right = -67.0
+offset_bottom = 51.0
+texture_normal = ExtResource("5_p6eu8")
