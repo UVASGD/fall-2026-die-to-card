@@ -22,7 +22,7 @@ var can_action_focus : bool: #setting action focus for commanding units
 	set(value):
 		for i in action_box.get_children():
 			if i is ActionCardDisplayAction:
-				i.dice_button.disabled = not value
+				i.dice_slot.disabled = not value
 		can_action_focus = value
 @onready var name_label : Label = $AllVBox/NameMargin/Name
 @onready var portrait_rect: TextureRect = $AllVBox/Portrait

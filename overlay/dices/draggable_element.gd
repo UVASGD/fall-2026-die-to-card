@@ -1,4 +1,4 @@
-
+class_name DraggableElement
 extends Control
 
 @export var drag_layer: Control
@@ -66,7 +66,13 @@ func start_drag() -> bool:
 	z_index = 100
 	return true
 
-
+func get_dice_children(el: Control):
+	var dice_children = 0
+	for kid in el.get_children():	
+		if kid is Dice:
+			print('oooo')
+			dice_children += 1
+	return dice_children
 func finish_drag() -> void:
 	dragging = false
 
@@ -76,9 +82,12 @@ func finish_drag() -> void:
 		if is_instance_valid(dest):
 			if dest.get_global_rect().has_point(get_global_mouse_position()):
 				print("Overlapped destination: ", dest.name)
-				if len(dest.get_children()) > 1:
-					print("Destination ", dest.name, " contains children. Skipping 
-					 destination and searching for other destination at mouse position.")
+				if get_dice_children(dest) > 0:
+					print("Destination ", dest.name, " contains ", get_dice_children(dest), " dice at the destination. 
+					Skipping destination and searching for other destination at mouse position.")
+				elif get_parent().canGoInSlot(dest):
+					print("Destination ", dest.name, " has a color that does not accept
+					dice of your color. A colorist little slot.")
 				else:
 					target_slot = dest
 					print("Element added as child to destination ", dest.name)

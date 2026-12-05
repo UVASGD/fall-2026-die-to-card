@@ -68,6 +68,7 @@ var command_ready : bool = false
 @onready var select_confirm_button : Button = $"../../../CenterOffset/VBoxContainer/SelectConfirmButton"
 @onready var side_slot_mat : Panel = $"../../../MarginContainer/PlayerCommand/SideMargins/SideSlotMat"
 @onready var card_display_template : PackedScene = preload("uid://b8nnn0fw630u5")
+@onready var dice_manager: CombatDiceManager = $"../../../DiceRiver/DiceManager"
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
@@ -314,8 +315,10 @@ func select_card(selected : ActionCardDisplay):
 				_update_select_spread()
 				# designates the button as the dice slot because
 				# there's a button in the card vvv \_("/)_/ vvv
-				
-			
+				var actions = selected.action_box.get_children()
+				for i in actions: 
+					dice_manager.append_dest(i.dice_slot)
+				# done?
 				#TODO: insert diceslot filling stuff RIGHT HERE!
 				#
 			else:

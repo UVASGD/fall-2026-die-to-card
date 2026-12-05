@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://daa3l60i5i78n" path="res://assets/ui/base_card_theme.tres" id="2_7xm5a"]
 [ext_resource type="Script" uid="uid://niohug5vhf6x" path="res://overlay/menus/combat/card_manager.gd" id="2_30mjt"]
 [ext_resource type="Script" uid="uid://b3w4nbnl71wm1" path="res://overlay/menus/combat/unit_selection.gd" id="2_x5qjl"]
+[ext_resource type="Script" uid="uid://b1uir1m3n0nqi" path="res://overlay/menus/combat/dice_manager.gd" id="3_7bkxc"]
 [ext_resource type="Script" uid="uid://dfsnd7wkofwqn" path="res://overlay/menus/combat/tooltip.gd" id="3_hily0"]
 [ext_resource type="Theme" uid="uid://b580btorccrsm" path="res://assets/ui/base_theme.tres" id="5_chr56"]
 
@@ -60,6 +61,8 @@ layout_mode = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="DiceRiver/HBoxContainer/PlayerMarginContainer/PlayerPool" unique_id=995609352]
 layout_mode = 2
+theme_override_colors/scroll_hint_vertical_color = Color(0, 0, 0, 1)
+theme_override_colors/scroll_hint_horizontal_color = Color(0, 0, 0, 0)
 theme_override_styles/panel = SubResource("StyleBoxEmpty_sajfq")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qd50v")
 scroll_horizontal_by_default = true
@@ -73,10 +76,6 @@ horizontal_alignment = 1
 z_index = 99
 layout_mode = 2
 
-[node name="EnemyMarginContainer" type="MarginContainer" parent="DiceRiver/HBoxContainer" unique_id=1754835277]
-layout_mode = 2
-
-[node name="EnemyPool" type="PanelContainer" parent="DiceRiver/HBoxContainer/EnemyMarginContainer" unique_id=627501786]
 [node name="Button" type="Button" parent="DiceRiver/HBoxContainer" unique_id=217655727]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -85,8 +84,10 @@ text = "Next
 Phase
 "
 
-[node name="EnemyPool" type="PanelContainer" parent="DiceRiver/HBoxContainer" unique_id=627501786]
-custom_minimum_size = Vector2(160, 40)
+[node name="EnemyMarginContainer" type="MarginContainer" parent="DiceRiver/HBoxContainer" unique_id=1754835277]
+layout_mode = 2
+
+[node name="EnemyPool" type="PanelContainer" parent="DiceRiver/HBoxContainer/EnemyMarginContainer" unique_id=627501786]
 layout_mode = 2
 
 [node name="Label" type="Label" parent="DiceRiver/HBoxContainer/EnemyMarginContainer/EnemyPool" unique_id=2117232478]
@@ -96,10 +97,9 @@ layout_mode = 2
 text = "Enemy Dice"
 horizontal_alignment = 1
 
-[node name="DiceManager" type="Node" parent="DiceRiver" unique_id=904571539 node_paths=PackedStringArray("dice_drag_layer", "destinations")]
-script = ExtResource("2_7xm5a")
+[node name="DiceManager" type="Node" parent="DiceRiver" unique_id=904571539 node_paths=PackedStringArray("dice_drag_layer")]
+script = ExtResource("3_7bkxc")
 dice_drag_layer = NodePath("../../DiceDragLayer")
-destinations = [NodePath("../../PlayerResources"), NodePath("../../MarginContainer2"), NodePath("../../MarginContainer"), NodePath("../../EnemyResources"), NodePath("../../PlayerBar")]
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1661193295]
 layout_mode = 1

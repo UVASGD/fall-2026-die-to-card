@@ -8,13 +8,13 @@ extends HBoxContainer
 
 var card_action : CardAction = null
 var action_name : String = ""
-@onready var dice_button: TextureButton = $DiceButton
+@onready var dice_slot: TextureButton = $DiceButton
 @onready var action_text_label: Label = $ActionText
 
 func load_for_editor():
 	if Engine.is_editor_hint():
 		action_text_label = $ActionText
-		dice_button = $DiceButton
+		dice_slot = $DiceButton
 
 ##call this when loading this scene into a display
 func load_action(new_action_name : String, new_card_action : CardAction):
@@ -27,7 +27,7 @@ func load_action(new_action_name : String, new_card_action : CardAction):
 ##Loading up dice slot functionality in the action
 func _load_dice_button():
 	if not card_action.diceslot.is_empty():
-		dice_button.visible = true
+		dice_slot.visible = true
 
 func _on_dice_button_toggled(toggled_on: bool) -> void:
 	card_action.focus = toggled_on

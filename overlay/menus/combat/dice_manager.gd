@@ -11,6 +11,19 @@ const DICE = preload("uid://bxwmuxd4haroi")
 @export var destinations: Array[Control]
 @export var disabled: bool = false
 
+func set_destinations(new_destinations: Array[Control]) -> void:
+	destinations = new_destinations
+	for die in dice_container.get_children():
+		die.draggable_element.destinations = destinations
+
+func clear_destinations():
+	for die in dice_container.get_children():
+		die.draggable_element.destinations = []
+
+func append_dest(dest: Control) -> void:
+	for die in dice_container.get_children():
+		die.draggable_element.destinations.append(dest)
+
 func add_die(die_data):
 	var dice = DICE.instantiate()
 	dice.die_data = die_data

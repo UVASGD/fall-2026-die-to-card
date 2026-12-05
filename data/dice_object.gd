@@ -38,7 +38,8 @@ func _ready() -> void:
 enum COLOR {
 	RED, # 0
 	YELLOW, # 1
-	BLUE # 2
+	BLUE, # 2
+	NONE
 }
 
 ### 																			value/weight setters
@@ -144,3 +145,10 @@ func toString():
 	return s
 func getHash(): #probably useless
 	hash(str(values) + str(weights) + str(luck) + str(color))
+
+func canGoInSlot(slot: Control):
+	var col = slot.get("color")
+	if col == null or col == COLOR.NONE:
+		return true
+	return col == color
+	
