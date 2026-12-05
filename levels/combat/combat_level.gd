@@ -18,6 +18,7 @@ func enter():
 	CombatManager.combat_grid.clear_highlight_layer() #as a precaution :)
 	CombatManager.combat_menu.card_manager.load_deck(PlayerData.player_cards)
 	CombatManager.combat_menu.card_manager.shuffle_deck()
+	enemy_manager.prep_enemy(combat_encounter.enemy_playset.deck,combat_encounter.enemy_playset.units,[])
 	CombatManager.in_combat = true
 
 func exit():

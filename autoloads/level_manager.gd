@@ -26,6 +26,7 @@ func attach_level(level_name : StringName, encounter_name : StringName):
 	if current_level.is_combat:
 		CombatManager.combat_grid = current_level.combat_grid
 		CombatManager.combat_menu = OverlayManager.overlay_stack.get(&"combat_menu")
+		CombatManager.combat_level = current_level
 		(current_level as CombatLevel).combat_encounter = load(EncounterLib.retrieve_encounter(encounter_name))
 	await current_level.enter() # await for transition timings
 
@@ -35,3 +36,4 @@ func detach_level():
 	current_level.queue_free()
 	current_level = null
 	CombatManager.combat_grid = null
+	CombatManager.combat_level = null

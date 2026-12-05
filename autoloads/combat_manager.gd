@@ -27,6 +27,7 @@ const INTENT_QUEUE_ORDER : Array[Unit.INTENT_TYPE] = [
 
 var combat_menu : CombatMenu = null
 var combat_grid : CombatGrid = null
+var combat_level : CombatLevel = null
 var current_phase : PHASE = PHASE.NONE
 
 ## functions as both a lock and a ready up signal :)
@@ -93,6 +94,8 @@ func _input(event: InputEvent) -> void:
 func start_combat():
 	player_health = PlayerData.health
 	player_reserves = PlayerData.reserves_max
+	enemy_reserves = combat_level.enemy_manager.enemy_reserves_max
+	enemy_health = combat_level.enemy_manager.enemy_health_max
 
 ## call this to move the phase along organically
 func progress_phase():
@@ -122,9 +125,11 @@ func set_phase(phase : PHASE):
 func _phase_change(new_phase : PHASE):
 	match new_phase:
 		PHASE.DEPLOY:
+			combat_level.enemy_manager.enact_deploy()
 			combat_menu.unit_selection.visible = true
 			combat_grid.mouse_highlight = true
 		PHASE.COMMAND:
+			combat_level.enemy_manager.enact_command()
 			combat_menu.unit_selection.visible = false
 			combat_menu.card_manager.draw(player_draw)
 			combat_menu.card_manager.current_select_mode = CombatActionCardManager.SELECT_MODE.COMMAND
