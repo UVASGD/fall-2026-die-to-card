@@ -90,6 +90,8 @@ theme_override_font_sizes/font_size = 14
 text = "Reserves: #"
 
 [node name="Desc" type="Label" parent="." unique_id=1441310857]
+custom_minimum_size = Vector2(377, 92)
+custom_maximum_size = Vector2(377, 92)
 layout_mode = 0
 offset_left = 129.0
 offset_top = 70.0
