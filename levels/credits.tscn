@@ -1,0 +1,175 @@
+[gd_scene format=3 uid="uid://ojvoldvlcwqu"]
+
+[ext_resource type="Script" uid="uid://utvnkv33m5q0" path="res://levels/level.gd" id="1_oat60"]
+[ext_resource type="Texture2D" uid="uid://bkr66ekl2g3lr" path="res://assets/art/environment/credit_bg.png" id="2_i2oue"]
+[ext_resource type="Texture2D" uid="uid://cdn8qt50gojuf" path="res://assets/art/entities/ac.png" id="3_u30jx"]
+[ext_resource type="Texture2D" uid="uid://bi63iadlg4xll" path="res://assets/art/entities/ac2.png" id="4_jwcmf"]
+[ext_resource type="Texture2D" uid="uid://nuu8gl3nswbp" path="res://assets/art/entities/mc2.png" id="5_vgiys"]
+[ext_resource type="Texture2D" uid="uid://bkkg465ttbtls" path="res://assets/art/entities/mc.png" id="6_4l1mu"]
+[ext_resource type="Texture2D" uid="uid://bom5hpsm7vi7n" path="res://assets/art/entities/p2.png" id="7_mbsel"]
+[ext_resource type="Texture2D" uid="uid://b6gdxx2v7u5f8" path="res://assets/art/entities/sc.png" id="8_3xga6"]
+[ext_resource type="Texture2D" uid="uid://oaii2se8rwgr" path="res://assets/art/entities/yc2.png" id="9_8s63t"]
+[ext_resource type="Texture2D" uid="uid://cp4b4h5etb680" path="res://assets/art/entities/yeahyeah.png" id="10_8ou06"]
+[ext_resource type="Theme" uid="uid://b580btorccrsm" path="res://assets/ui/base_theme.tres" id="11_x7p2w"]
+
+[node name="Credits" type="Node2D" unique_id=1056716991]
+script = ExtResource("1_oat60")
+
+[node name="Background" type="Parallax2D" parent="." unique_id=1789196630]
+scroll_offset = Vector2(320, 180)
+repeat_size = Vector2(680, 400)
+autoscroll = Vector2(6, 120)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=966097105]
+texture = ExtResource("2_i2oue")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Background" unique_id=2067024696]
+position = Vector2(-119, 282)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("3_u30jx")
+
+[node name="Sprite2D3" type="Sprite2D" parent="Background" unique_id=38958600]
+position = Vector2(98, 217)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_jwcmf")
+
+[node name="Sprite2D4" type="Sprite2D" parent="Background" unique_id=1136919751]
+position = Vector2(100, 349)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("5_vgiys")
+
+[node name="Sprite2D5" type="Sprite2D" parent="Background" unique_id=1559368743]
+position = Vector2(-123, 407)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("6_4l1mu")
+
+[node name="Sprite2D6" type="Sprite2D" parent="Background" unique_id=422612686]
+position = Vector2(97, 478)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_mbsel")
+
+[node name="Sprite2D7" type="Sprite2D" parent="Background" unique_id=1789328452]
+position = Vector2(-122, 526)
+scale = Vector2(0.75, 0.75)
+texture = ExtResource("8_3xga6")
+
+[node name="Sprite2D8" type="Sprite2D" parent="Background" unique_id=274389675]
+position = Vector2(-254, 708)
+rotation = -0.68026453
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("9_8s63t")
+
+[node name="Sprite2D9" type="Sprite2D" parent="Background" unique_id=662918261]
+position = Vector2(230.99998, 651.00006)
+rotation = 0.9140786
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("10_8ou06")
+
+[node name="Label" type="Label" parent="Background" unique_id=1664105777]
+custom_minimum_size = Vector2(1, 1)
+offset_left = -236.0
+offset_top = 337.0
+offset_right = -17.0
+offset_bottom = 366.0
+theme = ExtResource("11_x7p2w")
+theme_override_font_sizes/font_size = 12
+text = "Annie Sun
+the pip lord"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Background" unique_id=245543051]
+offset_left = 23.0
+offset_top = 267.0
+offset_right = 179.0
+offset_bottom = 296.0
+size_flags_horizontal = 4
+theme = ExtResource("11_x7p2w")
+theme_override_font_sizes/font_size = 12
+text = "Kaiden
+drop-in musician"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="Background" unique_id=1425846613]
+custom_minimum_size = Vector2(1, 1)
+offset_left = -15.0
+offset_top = 395.0
+offset_right = 204.0
+offset_bottom = 424.0
+theme = ExtResource("11_x7p2w")
+theme_override_font_sizes/font_size = 12
+text = "Mason Mills
+the reanimator"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="Background" unique_id=1385879303]
+custom_minimum_size = Vector2(1, 1)
+offset_left = -229.0
+offset_top = 447.0
+offset_right = -10.0
+offset_bottom = 508.0
+theme = ExtResource("11_x7p2w")
+theme_override_font_sizes/font_size = 12
+text = "Melad Mohebbi
+dice larper
+
+"
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="Background" unique_id=1491502090]
+custom_minimum_size = Vector2(1, 1)
+offset_left = -11.0
+offset_top = 528.0
+offset_right = 208.0
+offset_bottom = 589.0
+theme = ExtResource("11_x7p2w")
+theme_override_font_sizes/font_size = 12
+text = "priyanka
+wizardess
+
+"
+horizontal_alignment = 1
+
+[node name="Label7" type="Label" parent="Background" unique_id=1127753923]
+custom_minimum_size = Vector2(1, 1)
+offset_left = -229.0
+offset_top = 567.0
+offset_right = -10.0
+offset_bottom = 628.0
+theme = ExtResource("11_x7p2w")
+theme_override_font_sizes/font_size = 12
+text = "Sam 2
+the second menu
+
+"
+horizontal_alignment = 1
+
+[node name="Label8" type="Label" parent="Background" unique_id=1461377605]
+custom_minimum_size = Vector2(1, 1)
+offset_left = -260.99997
+offset_top = 741.0
+offset_right = -41.99997
+offset_bottom = 802.0
+rotation = 0.9980611
+theme = ExtResource("11_x7p2w")
+theme_override_font_sizes/font_size = 12
+text = "Yutao
+the redacted tank
+
+"
+horizontal_alignment = 1
+
+[node name="Label9" type="Label" parent="Background" unique_id=1857526518]
+custom_minimum_size = Vector2(1, 1)
+offset_left = 166.99994
+offset_top = 937.0
+offset_right = 385.99994
+offset_bottom = 998.0
+rotation = -0.8125742
+theme = ExtResource("11_x7p2w")
+theme_override_font_sizes/font_size = 12
+text = "Luke Gouge
+the unpaid chief intern
+
+"
+horizontal_alignment = 1
