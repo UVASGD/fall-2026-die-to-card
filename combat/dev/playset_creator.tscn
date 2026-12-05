@@ -3,11 +3,9 @@
 [ext_resource type="Script" uid="uid://dh2gbypv3yp6l" path="res://combat/dev/playset_creator.gd" id="1_xt0ci"]
 [ext_resource type="PackedScene" uid="uid://c1k4qdu57wc08" path="res://data/units/scenes/chip.tscn" id="3_w88wy"]
 [ext_resource type="Resource" uid="uid://y47uhx8x0j77" path="res://data/units/chip.tres" id="5_8kot3"]
-[ext_resource type="Script" uid="uid://oehp8wxrgocl" path="res://combat/unit/unit.gd" id="5_mpffw"]
 [ext_resource type="Texture2D" uid="uid://dwcrxkxk8np4a" path="res://icon.svg" id="7_bb1gf"]
 [ext_resource type="PackedScene" uid="uid://de0bmrbxmr01y" path="res://combat/dev/creator_tools/playset_creator_unit.tscn" id="7_v3wxn"]
 [ext_resource type="PackedScene" uid="uid://dycfwc7itxmk8" path="res://data/units/scenes/bomb.tscn" id="9_r1i0n"]
-[ext_resource type="Script" uid="uid://ddtlcjip4d74b" path="res://combat/dev/creator_tools/playset_creator_unit.gd" id="9_rubok"]
 [ext_resource type="Resource" uid="uid://dbj37qa83hwv" path="res://data/units/bomb.tres" id="10_aqwdq"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mrl5x"]
@@ -52,47 +50,35 @@ size_flags_vertical = 4
 custom_minimum_size = Vector2(640, 0)
 layout_mode = 2
 
-[node name="BaseUnit" type="Node2D" parent="DisplayHolder/UnitContainer" unique_id=793741451 node_paths=PackedStringArray("intent_display") instance=ExtResource("3_w88wy")]
+[node name="BaseUnit" parent="DisplayHolder/UnitContainer" unique_id=793741451 instance=ExtResource("3_w88wy")]
 position = Vector2(60, 60)
-script = ExtResource("5_mpffw")
 unit_data = ExtResource("5_8kot3")
 select_icon = SubResource("AtlasTexture_mrl5x")
-intent_display = NodePath("IntentDisplay")
 
-[node name="BaseUnit2" type="Node2D" parent="DisplayHolder/UnitContainer" unique_id=1617046918 node_paths=PackedStringArray("intent_display") instance=ExtResource("9_r1i0n")]
+[node name="BaseUnit2" parent="DisplayHolder/UnitContainer" unique_id=1617046918 instance=ExtResource("9_r1i0n")]
 position = Vector2(49, 100)
-script = ExtResource("5_mpffw")
 unit_data = ExtResource("10_aqwdq")
 select_icon = SubResource("AtlasTexture_s83y7")
-intent_display = NodePath("IntentDisplay")
 
-[node name="BaseUnit3" type="Node2D" parent="DisplayHolder/UnitContainer" unique_id=2143940001 node_paths=PackedStringArray("intent_display") instance=ExtResource("3_w88wy")]
+[node name="BaseUnit3" parent="DisplayHolder/UnitContainer" unique_id=2143940001 instance=ExtResource("3_w88wy")]
 position = Vector2(120, 57)
-script = ExtResource("5_mpffw")
 unit_data = ExtResource("5_8kot3")
 select_icon = SubResource("AtlasTexture_mrl5x")
-intent_display = NodePath("IntentDisplay")
 
-[node name="BaseUnit4" type="Node2D" parent="DisplayHolder/UnitContainer" unique_id=108536403 node_paths=PackedStringArray("intent_display") instance=ExtResource("9_r1i0n")]
+[node name="BaseUnit4" parent="DisplayHolder/UnitContainer" unique_id=108536403 instance=ExtResource("9_r1i0n")]
 position = Vector2(100, 107)
-script = ExtResource("5_mpffw")
 unit_data = ExtResource("10_aqwdq")
 select_icon = SubResource("AtlasTexture_rubok")
-intent_display = NodePath("IntentDisplay")
 
-[node name="BaseUnit5" type="Node2D" parent="DisplayHolder/UnitContainer" unique_id=609368713 node_paths=PackedStringArray("intent_display") instance=ExtResource("3_w88wy")]
+[node name="BaseUnit5" parent="DisplayHolder/UnitContainer" unique_id=609368713 instance=ExtResource("3_w88wy")]
 position = Vector2(35, 22)
-script = ExtResource("5_mpffw")
 unit_data = ExtResource("5_8kot3")
 select_icon = SubResource("AtlasTexture_mrl5x")
-intent_display = NodePath("IntentDisplay")
 
-[node name="BaseUnit6" type="Node2D" parent="DisplayHolder/UnitContainer" unique_id=1804763128 node_paths=PackedStringArray("intent_display") instance=ExtResource("9_r1i0n")]
+[node name="BaseUnit6" parent="DisplayHolder/UnitContainer" unique_id=1804763128 instance=ExtResource("9_r1i0n")]
 position = Vector2(131, 32)
-script = ExtResource("5_mpffw")
 unit_data = ExtResource("10_aqwdq")
 select_icon = SubResource("AtlasTexture_rubok")
-intent_display = NodePath("IntentDisplay")
 
 [node name="DiceContainer" type="HFlowContainer" parent="DisplayHolder" unique_id=587572736]
 custom_minimum_size = Vector2(640, 0)
@@ -102,10 +88,8 @@ layout_mode = 2
 
 [node name="CreatorUnitHolder" type="Node" parent="." unique_id=492768461]
 
-[node name="PlaysetCreatorUnit" type="Node" parent="CreatorUnitHolder" unique_id=449317500 instance=ExtResource("7_v3wxn")]
-script = ExtResource("9_rubok")
+[node name="PlaysetCreatorUnit" parent="CreatorUnitHolder" unique_id=449317500 instance=ExtResource("7_v3wxn")]
 unit_data = ExtResource("5_8kot3")
 
-[node name="PlaysetCreatorUnit3" type="Node" parent="CreatorUnitHolder" unique_id=888420708 instance=ExtResource("7_v3wxn")]
-script = ExtResource("9_rubok")
+[node name="PlaysetCreatorUnit3" parent="CreatorUnitHolder" unique_id=888420708 instance=ExtResource("7_v3wxn")]
 unit_data = ExtResource("10_aqwdq")

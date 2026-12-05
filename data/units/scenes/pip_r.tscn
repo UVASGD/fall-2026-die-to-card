@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://y4bdxaypy47"]
+
+[ext_resource type="Script" uid="uid://oehp8wxrgocl" path="res://combat/unit/unit.gd" id="1_uktpg"]
+[ext_resource type="Script" uid="uid://bvoibweo8641m" path="res://combat/unit/unit_data.gd" id="3_va2cb"]
+[ext_resource type="PackedScene" uid="uid://b3yx6xnubrg0e" path="res://combat/unit/intent_display.tscn" id="4_j1svg"]
+[ext_resource type="Texture2D" uid="uid://63q42joy4p6p" path="res://assets/art/unit/range_pip_unit.png" id="4_va2cb"]
+[ext_resource type="Script" uid="uid://bcbasl5emgwx0" path="res://combat/unit/intent_display.gd" id="5_5hxcd"]
+[ext_resource type="PackedScene" uid="uid://bfhurlbwoqjdq" path="res://combat/unit/animation.tscn" id="6_tbuwo"]
+[ext_resource type="AnimationLibrary" uid="uid://b6hgdi6gjt4jm" path="res://assets/animations/libraries/range.tres" id="9_j1svg"]
+
+[sub_resource type="Resource" id="Resource_i6tik"]
+resource_local_to_scene = true
+script = ExtResource("3_va2cb")
+unit_uid = "uid://b0c8ob13otbsf"
+name = "base"
+max_health = 7
+speed = 7
+defense = 7
+metadata/_custom_type_script = "uid://bvoibweo8641m"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3tb13"]
+atlas = ExtResource("4_va2cb")
+region = Rect2(253, 181, 36, 30)
+
+[node name="BaseUnit" type="Node2D" unique_id=793741451 node_paths=PackedStringArray("intent_display", "health_display")]
+script = ExtResource("1_uktpg")
+sprite_sheet = ExtResource("4_va2cb")
+unit_data = SubResource("Resource_i6tik")
+select_icon = SubResource("AtlasTexture_3tb13")
+intent_display = NodePath("IntentDisplay")
+health_display = NodePath("HealthLabel")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=746202254]
+position = Vector2(1, 0)
+texture = ExtResource("4_va2cb")
+hframes = 8
+vframes = 7
+frame = 10
+
+[node name="HealthLabel" type="Label" parent="." unique_id=462204342]
+offset_left = -30.0
+offset_right = -2.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "123"
+horizontal_alignment = 1
+
+[node name="IntentDisplay" parent="." unique_id=1846889741 instance=ExtResource("4_j1svg")]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("5_5hxcd")
+
+[node name="AnimationTree" parent="." unique_id=2069699936 node_paths=PackedStringArray("sprite2d", "unit") instance=ExtResource("6_tbuwo")]
+animation_library = ExtResource("9_j1svg")
+sprite2d = NodePath("../Sprite2D")
+unit = NodePath("..")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=534577133]
+libraries/range = ExtResource("9_j1svg")
