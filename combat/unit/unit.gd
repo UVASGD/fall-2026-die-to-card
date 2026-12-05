@@ -40,6 +40,7 @@ enum UNIT_CLASS {
 
 #combat stuff
 var health : int
+var defense : int = 0
 var location : Vector2i
 var statuses : Array[String] #TODO: make this work when I setup buffs/debuffs
 var enemy : bool
@@ -53,13 +54,24 @@ func _ready() -> void:
 
 
 func take_damage(damage : int):
+	damage -= unit_data.defense
+	defense -= damage
+	if defense < 0:
+		damage = -defense
+		defense = 0
+	else:
+		return
 	var new_health = max(0,health - damage)
-	if health_display != null:
-		health_display.text = str(health)
 	if new_health == 0:
 		die()
 	else:
 		AniTree.play_animation("hurt")
+		health = new_health
+	if health_display != null:
+		health_display.text = str(health)
+
+func do():
+	AniTree.play_animation("do")
 
 func die(): #TODO: fill in death animation trigger
 	AniTree.play_animation("death")
@@ -77,11 +89,12 @@ func deploy(coords : Vector2i):
 
 ##displays the intents you desire
 func set_intents(actions : Array[CardAction]) -> bool:
-	if unit_data.intent_slots <= intent_actions.size():
+	if unit_data.intent_slots <= intent_actions.size() or intent_actions.size() + actions.size() > unit_data.intent_slots:
 		return false
 	for i in actions:
 		intent_display.display_intent(i.intent_type,i.value)
 		intent_actions.append(i)
+	intent_display.display_intent(unit_data.auto_action.intent_type,unit_data.auto_action.value)
 	return true
 
 ##remove a specific intents

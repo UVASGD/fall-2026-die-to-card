@@ -10,7 +10,7 @@ enum ACTION_TYPE {
 
 @export var action_type : ACTION_TYPE = ACTION_TYPE.INTENT
 @export var text : String = "" #description of action (to be put on display)
-@export var args : Array[String] = [] #additonal intent/event modifications (as necessary)
+@export var args : Array = [] #additonal intent/event modifications (as necessary)
 ##action values, leave null if event
 @export var value : int = 0 #strength of action
 @export var intent_type : Unit.INTENT_TYPE = Unit.INTENT_TYPE.NULL
@@ -43,4 +43,4 @@ var focus : bool = false #if the player is using this action (active/not)
 ##
 ## ATTACK: [target,area,area_size,displacement]; generally, target should only be all or enemy here
 ##
-## DEFEND: [] this needs no arguments; just use value!
+## DEFEND: [target,area,area_size,displacement]

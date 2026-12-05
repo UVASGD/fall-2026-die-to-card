@@ -50,6 +50,8 @@ var player_reserves : int = 3:
 var player_health : int = 10:
 	set(value):
 		player_health = max(0,value)
+		if player_health == 0:
+			end_combat(false)
 		player_health_changed.emit(player_health)
 var player_draw : int = 5 # how many cards the player draws in COMMAND
 #endregion
@@ -62,12 +64,15 @@ var enemy_reserves : int = 3:
 var enemy_health : int = 10:
 	set(value):
 		enemy_health = max(0,value)
+		if enemy_health == 0:
+			end_combat(true)
 		enemy_health_changed.emit(enemy_health)
 var enemy_reserves_max : int = 10
 var enemy_difficulty : float = 0.5
 #endregion
 
 var selected_dice : Control = null  #TODO: Fix this (when I get to it)
+var intent_queues : Dictionary[Unit.INTENT_TYPE,Array] = {}
 
 #handling player interaction with the grid (DEPLOY,COMMAND)
 #TODO: mouseovers show up tooltip with tile + unit data
@@ -95,6 +100,15 @@ func start_combat():
 	player_health = PlayerData.health
 	player_reserves = PlayerData.reserves_max
 	enemy_reserves = enemy_reserves_max
+
+func end_combat(win : bool):
+	in_combat = false
+	if win:
+		combat_menu.youwin.visible = true
+	else:
+		combat_menu.youlose.visible = true
+	await get_tree().create_timer(5).timeout
+	OverlayManager.run_transition(&"titlescreen",&"test_menu",&"blank_transition",[&"titlescreen_menu"])
 
 ## call this to move the phase along organically
 func progress_phase():
@@ -131,6 +145,8 @@ func _phase_change(new_phase : PHASE):
 			combat_grid.mouse_highlight = true
 		PHASE.COMMAND:
 			combat_level.enemy_manager.enact_command()
+			for i : Unit in combat_grid.unit_grid.values():
+				i.set_intents([])
 			combat_menu.unit_selection.visible = false
 			combat_menu.card_manager.draw(player_draw)
 			combat_menu.card_manager.current_select_mode = CombatActionCardManager.SELECT_MODE.COMMAND
@@ -154,6 +170,7 @@ func player_deploy(map_pos : Vector2):
 		var selected_unit : Unit = combat_menu.unit_selection.get_selected_unit()
 		if selected_unit != null:
 			selected_unit = selected_unit.duplicate(8)
+			selected_unit.unit_data = selected_unit.unit_data.duplicate(true)
 			#backup cost check, but shouldn't be necessary
 			if selected_unit.unit_data.cost > player_reserves:
 				print("too costly triggered for player, but how?")
@@ -181,8 +198,6 @@ func enemy_deploy(map_pos : Vector2, unit : Unit) -> bool:
 					assert(success,"enemy unit failed to place (move_unit failed), this should not happen!")
 				else:
 					enemy_reserves -= unit.unit_data.cost
-					prints(unit,unit.unit_data)
-					prints(unit.unit_data.cost,unit.unit_data.max_health)
 					return true
 		else:
 			assert(unit != null,"enemy provided null unit, this should not happen")
@@ -194,18 +209,22 @@ func enemy_deploy(map_pos : Vector2, unit : Unit) -> bool:
 #region EXECUTE
 func handle_execute():
 	#prep the queue
-	var intent_queues : Dictionary[Unit.INTENT_TYPE,Array] = {}
+	intent_queues = {}
 	#Array for each intent type will be in format ->
-	#[[card_action,unit_data,unit_location(Vector2i)],...]
+	#[[card_action,unit_data,Unit],...]
 	
 	#sorting intents into the queues
 	for i in Unit.INTENT_TYPE.size():
 		intent_queues.set(i,[])
 	for i in combat_grid.unit_grid.keys():
 		var unit : Unit = combat_grid.unit_grid.get(i)
+		var intent : Array = []
 		for k : CardAction in unit.intent_actions:
-			var intent : Array = [k,unit.unit_data,i]
+			intent= [k,unit.unit_data,unit]
 			intent_queues.get(k.intent_type).append(intent)
+		var auto : CardAction = unit.unit_data.auto_action
+		intent = [auto,unit.unit_data,unit]
+		intent_queues.get(auto.intent_type).append(intent)
 	
 	#sorting the queues by unit_data
 	#first running luck chance
@@ -237,56 +256,63 @@ func handle_execute():
 func process_intent(intent : Array):
 	var card_action : CardAction = intent.get(0)
 	var unit_coords : Vector2i
-	var unit : Unit = null
-	var i2 = intent.get(2)
-	if i2 is Vector2i:
-		unit_coords = i2
-		if combat_grid.unit_grid.get(unit_coords) == null:
-			assert(combat_grid.unit_grid.get(unit_coords) != null,"did not provide valid unit coordinates for intent")
-			return
-		else:
-			unit = combat_grid.unit_grid.get(unit_coords)
-	else:
-		assert(i2 is Vector2i, "did not provide valid coordinates for intent")
+	var unit : Unit = intent.get(2)
+	if combat_grid.unit_grid.find_key(unit) == null:
+		return #dead!
+	unit_coords = combat_grid.unit_grid.find_key(unit)
 	assert(card_action != null,"Provided null card action! No intent processing")
 	match card_action.intent_type:
 		Unit.INTENT_TYPE.HEAL:
-			var targets : Array[Unit] = args_to_targets(intent,unit.enemy)
+			unit.do()
+			var targets : Array = args_to_targets(intent,unit.enemy)
 			for i in targets:
-				i.heal(card_action.value)
+				if i is Unit:
+					i.heal(card_action.value)
 		Unit.INTENT_TYPE.MOVE:
 			if not unit.enemy:
+				if unit_coords.x+card_action.value >= combat_grid.grid_size.x:
+					enemy_health -= unit.health
+					unit.die()
 				var success : bool = combat_grid.move_unit(unit,Vector2i(unit_coords.x+card_action.value,unit_coords.y))
 				if not success:
 					pass
 					#TODO: nice little animation here perhaps, or do nothing idk
 			else:
+				if unit_coords.x+card_action.value < 0:
+					player_health -= unit.health
+					unit.die()
 				var success : bool = combat_grid.move_unit(unit,Vector2i(unit_coords.x-card_action.value,unit_coords.y))
 				if not success:
 					pass
 					#TODO: nice little animation here perhaps, or do nothing idk
 		Unit.INTENT_TYPE.DEFEND:
-			pass
-			##var unit_coords : Vector2i
-			##var i2 = intent.get(2)
-			#if i2 is Vector2i:
-				#unit_coords = i2
-			##TODO: build in defend here!
-		Unit.INTENT_TYPE.ATTACK:
-			var targets : Array[Unit] = args_to_targets(intent,unit.enemy)
+			unit.do()
+			var targets : Array = args_to_targets(intent,unit.unit_data.is_enemy)
 			for i in targets:
-				i.take_damage(card_action.value)
-	unit.clear_intents()
+				if i is Unit:
+					i.defense += card_action.value
+		Unit.INTENT_TYPE.ATTACK:
+			unit.do()
+			var targets : Array = args_to_targets(intent,unit.unit_data.is_enemy)
+			for i in targets:
+				if i is Unit:
+					i.take_damage(card_action.value)
+				else:
+					if i == "player_command":
+						player_health -= card_action.value
+					elif i == "enemy_command":
+						enemy_health -= card_action.value
+	unit.remove_intents([card_action])
 
-func args_to_targets(intent : Array, enemy : bool) -> Array[Unit]:
-	var targets : Array[Unit] = []
+func args_to_targets(intent : Array, enemy : bool) -> Array:
+	var targets : Array = []
 	#obtaining and verifing data
 	var card_action : CardAction = intent.get(0)
 	
-	var unit_coords : Vector2i
-	var i2 = intent.get(2)
-	if i2 is Vector2i:
-		unit_coords = i2
+	var unit : Unit
+	if intent.get(2) != null:
+		unit = intent.get(2)
+	var unit_coords : Vector2i = combat_grid.unit_grid.find_key(unit)
 	
 	var target : String
 	var a0 = card_action.args.get(0)
@@ -334,7 +360,7 @@ func args_to_targets(intent : Array, enemy : bool) -> Array[Unit]:
 			cell_coords = unit_coords + Vector2i(-displacement.x,displacement.y)
 		match area:
 			"cell":
-				targets.append(combat_grid.target_cell(cell_coords))
+				targets.append_array(combat_grid.target_cell(cell_coords))
 			"cross":
 				targets = combat_grid.target_cross(cell_coords,area_size)
 			"row":
@@ -343,26 +369,46 @@ func args_to_targets(intent : Array, enemy : bool) -> Array[Unit]:
 				targets = combat_grid.target_row(cell_coords.x)
 			"square":
 				var rect : Rect2i = Rect2i()
-				rect.position = cell_coords
 				rect.size = area_box_size
+				if not enemy:
+					rect.position = unit_coords + displacement
+				else:
+					rect.position = unit_coords + Vector2i(-displacement.x - (area_box_size.x - 1), displacement.y)
 				targets = combat_grid.target_rect(rect)
 			_:
 				return targets
 		
 		#cleaning out unwanted targets
-		var erase_list : Array[Unit]
+		var erase_list : Array
 		match target: 
 			"ally":
 				for i in targets:
 					if not enemy == i.enemy:
 						erase_list.append(i)
+					else:
+						if not enemy:
+							if i == "enemy_command":
+								erase_list.append("enemy_command")
+						else:
+							if i == "player_command":
+								erase_list.append("player_command")
 			"enemy":
 				for i in targets:
 					if enemy == i.enemy:
 						erase_list.append(i)
+					else:
+						if not enemy:
+							if i == "player_command":
+								erase_list.append("player_command")
+						else:
+							if i == "enemy_command":
+								erase_list.append("enemy_command")
 		for i in erase_list:
 			targets.erase(i)
 	else:
-		return [combat_grid.unit_grid.get(unit_coords)]
+		if combat_grid.unit_grid.get(unit_coords) != null:
+			return [unit]
+		return []
+	targets = targets.filter(func(u): return is_instance_valid(u))
 	return targets
 #endregion

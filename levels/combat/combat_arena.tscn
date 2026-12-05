@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://cutnrcn078gls"]
 
 [ext_resource type="Script" uid="uid://b1e2csp7osjlj" path="res://levels/combat/combat_level.gd" id="1_ye3mj"]
-[ext_resource type="Resource" uid="uid://dg14c5hfapaia" path="res://levels/encounters/combat/test_encounter.tres" id="2_4dvq8"]
+[ext_resource type="Resource" uid="uid://b17ovqmdexyt6" path="res://levels/encounters/combat/test_encounter.tres" id="2_4dvq8"]
 [ext_resource type="PackedScene" uid="uid://mjv25873fqxr" path="res://combat/combat_grid.tscn" id="2_ye3mj"]
 [ext_resource type="Script" uid="uid://ujvtp4epcdi1" path="res://levels/combat/enemy_manager.gd" id="3_4dvq8"]
+[ext_resource type="Texture2D" uid="uid://bx4hbn1vfe7ur" path="res://assets/art/environment/combat.png" id="3_igff5"]
 
 [node name="CombatArena" type="Node2D" unique_id=1978857396 node_paths=PackedStringArray("combat_grid", "enemy_manager")]
 script = ExtResource("1_ye3mj")
@@ -11,6 +12,15 @@ combat_grid = NodePath("CombatGrid")
 combat_encounter = ExtResource("2_4dvq8")
 enemy_manager = NodePath("EnemyManager")
 is_combat = true
+
+[node name="Background" type="Parallax2D" parent="." unique_id=1478229791]
+scroll_offset = Vector2(640, 180)
+repeat_size = Vector2(1280, 0)
+autoscroll = Vector2(10, 0)
+repeat_times = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=947529911]
+texture = ExtResource("3_igff5")
 
 [node name="CombatGrid" parent="." unique_id=1915692035 instance=ExtResource("2_ye3mj")]
 position = Vector2(120, 56)

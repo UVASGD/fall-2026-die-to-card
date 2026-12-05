@@ -20,14 +20,13 @@ func prep_enemy(cards : Array[ActionCard], units : Array[UnitData], dice : Array
 		var enemy_data : UnitData = i.duplicate(true)
 		enemy_data.is_enemy = true
 		enemy_units.append(enemy_data)
-	enemy_units = units
 	enemy_dice = dice
 	deck = enemy_cards
 	deck.shuffle()
 
 #runs the deploy phase for the enemy
 func enact_deploy():
-	var available_units : Array[UnitData] = enemy_units.duplicate()
+	var available_units : Array[UnitData] = enemy_units.duplicate(true)
 	while CombatManager.enemy_reserves > 0 and not available_units.is_empty():
 		var s_unit : UnitData = available_units.pick_random()
 		if s_unit.cost > CombatManager.enemy_reserves:
@@ -65,10 +64,8 @@ func enact_deploy():
 			for i : Array in placement_spots.values():
 				i.sort()
 			
-			prints(s_unit,s_unit.cost,s_unit.max_health)
 			var unit : Unit = (load(s_unit.unit_uid) as PackedScene).instantiate()
-			unit.unit_data = s_unit
-			prints("before deploy",unit.unit_data.cost,unit.unit_data.max_health)
+			unit.unit_data = s_unit.duplicate(true)
 			
 			#calculating if enemy gambles or uses their brain (based on difficulty)
 			var r : float = randf()
@@ -103,13 +100,13 @@ func enact_deploy():
 func enact_command():
 	var available_units : Array[Unit]
 	for i : Unit in CombatManager.combat_grid.unit_grid.values():
-		if i.unit_data.intent_slots > i.intent_actions.size():
-			available_units.append(i)
+		if i.unit_data.is_enemy:
+			if i.unit_data.intent_slots > i.intent_actions.size():
+				available_units.append(i)
 	draw_cards(5)
 	for i in range(hand.size()):
-		print("hit")
 		var selected_card : ActionCard = hand.pick_random()
-		var p_units : Array[Unit] = available_units.duplicate()
+		var p_units : Array[Unit] = available_units.duplicate(true)
 		p_units.shuffle()
 		for j : Unit in p_units:
 			if j.unit_data.unit_class == selected_card.card_class:
@@ -117,10 +114,9 @@ func enact_command():
 				for k in selected_card.actions.values():
 					#TODO: put in dice checking here
 					p_actions.append(k)
-				print(p_actions)
 				j.set_intents([p_actions.pick_random()])
 				if j.unit_data.intent_slots <= j.intent_actions.size():
-					available_units.erase(i)
+					available_units.erase(j)
 				break
 		discard_card_from_hand(selected_card)
 	discard_hand() #just in case discard anything that's left over

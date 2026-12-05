@@ -5,13 +5,16 @@
 [ext_resource type="Script" uid="uid://p3x30n8fugit" path="res://combat/card/action_card.gd" id="3_avj64"]
 
 [sub_resource type="Resource" id="Resource_ac5at"]
+resource_local_to_scene = true
 script = ExtResource("1_n77tc")
 text = "block 2 damage"
+args = ["self", "cell", 1, Vector2i(0, 0)]
 value = 2
 intent_type = 2
 metadata/_custom_type_script = "uid://bcjawcoj5h5uk"
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("3_avj64")
 name = "Defendin"
 portrait = ExtResource("2_3khfn")

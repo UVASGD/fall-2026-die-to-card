@@ -12,6 +12,8 @@ extends Overlay
 @onready var card_manager: CombatActionCardManager = $PlayerBar/HBoxContainer/CardManager
 @onready var enemy_reserves_display: Label = $EnemyResources/Reserves
 @onready var enemy_health_display: Label = $EnemyResources/Health
+@onready var youwin : Label = $youwin
+@onready var youlose : Label = $youlose
 
 # player health and resources
 func _ready():
@@ -23,17 +25,17 @@ func _ready():
 # these functions are currently barebones;
 # going to expand them when player resources are more fleshed out
 func update_player_health(value : int):
-	player_health_display.text = "Health: %s" % value
+	player_health_display.text = "H: %s" % value
 
 func update_player_reserves(value : int):
-	player_reserves_display.text = "Reserves: %s" % value
+	player_reserves_display.text = "R: %s" % value
 	unit_selection.check_affordable()
 
 func update_enemy_health(value: int):
-	enemy_health_display.text = "Health: %s" % value
+	enemy_health_display.text = "H: %s" % value
 
 func update_enemy_reserves(value: int):
-	enemy_reserves_display.text = "Reserves: %s" % value
+	enemy_reserves_display.text = "R: %s" % value
 	
 func _on_button_pressed():
 	CombatManager.progress_phase()

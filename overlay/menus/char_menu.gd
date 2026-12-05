@@ -10,10 +10,10 @@ func enter():
 
 func setCharInfo(setChar):
 	selectChar = setChar
-	$Info/Name.text = selectChar[0]
-	$Info/Name/HBoxContainer/HealthM.text = 'Health: ' + str(selectChar[2])
-	$Info/Name/HBoxContainer/ReservesM.text = 'Reserves: ' + str(selectChar[3])
-	$Desc.text = selectChar[1]
+	$Info/VBoxContainer/Name.text = selectChar[0]
+	$Info/VBoxContainer/HBoxContainer/HealthM.text = 'Health: ' + str(selectChar[2])
+	$Info/VBoxContainer/HBoxContainer/ReservesM.text = 'Reserves: ' + str(selectChar[3])
+	$Info/VBoxContainer/Desc.text = selectChar[1]
 	
 func _on_texture_button_mouse_entered() -> void:
 	setCharInfo(char1)

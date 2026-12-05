@@ -43,7 +43,6 @@ func _ready() -> void:
 	playback.start("idle")
 	if unit.unit_data.is_enemy:
 		unit.sprite2d.flip_h = !unit.sprite2d.flip_h
-		print("flip")
 			
 
 
