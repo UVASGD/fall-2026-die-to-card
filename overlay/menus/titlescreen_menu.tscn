@@ -159,3 +159,4 @@ text = "credits"
 horizontal_alignment = 1
 
 [connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/MainVBox/OptionsMargins/Options/PanelContainer3/CenterContainer/VBoxContainer/GameButton" to="." method="_on_game_button_pressed"]
+[connection signal="pressed" from="MarginContainer/PanelContainer/MarginContainer/MainVBox/OptionsMargins/Options/PanelContainer2/CenterContainer/VBoxContainer3/CreditsButton" to="." method="_on_credits_button_pressed"]

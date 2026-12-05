@@ -1,6 +1,6 @@
 extends Overlay
 
-var char1 = ['testing', 'put thing here, trust', 20, 300, 'uid://w0jt5mmwa43t'] 
+var char1 = ['testing', 'put thing here, trust', 20, 3, 'uid://w0jt5mmwa43t'] 
 var char2 = ['joe2', 'she\'s the beast: Cards 13-24', 15, 4, 'res://data/playsets/char2set.tres']
 var char3 = ['joe3', 'they\'s the bone: Cards 25-36', 10, 5, 'res://data/playsets/char3set.tres']
 var selectChar = char1

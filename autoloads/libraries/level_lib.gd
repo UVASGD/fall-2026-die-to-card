@@ -7,12 +7,8 @@ const LEVELS : Dictionary[StringName,String] = {
 	&"titlescreen" : "uid://be8uufjh0lvxv",
 	&"combat_arena" : "uid://cutnrcn078gls",
 	&"char_select" : "uid://cpat5yu3so1ep",
+	&"credits" : "uid://ojvoldvlcwqu"
 	}
-
-#const BACK_LEVELS : Dictionary[String,StringName] = {
-	#"uid://be8uufjh0lvxv" : &"titlescreen",
-	#"uid://cutnrcn078gls" : &"combat_arena"
-#}
 
 const OVERLAYS : Dictionary[StringName,String] = {
 	&"titlescreen_menu": "uid://c08m6jqvkj53w",
