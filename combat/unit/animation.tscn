@@ -34,8 +34,6 @@ switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mq5v4"]
-switch_mode = 2
-advance_mode = 2
 advance_condition = &"stop_doing"
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2f6ne"]
@@ -66,7 +64,7 @@ states/idle/position = Vector2(253, 118)
 states/move/node = SubResource("AnimationNodeAnimation_8qky7")
 states/move/position = Vector2(380, 237)
 transitions = ["hurt", "death", SubResource("AnimationNodeStateMachineTransition_wb6sv"), "idle", "hurt", SubResource("AnimationNodeStateMachineTransition_gls02"), "idle", "do", SubResource("AnimationNodeStateMachineTransition_1jwxw"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_6d0mv"), "move", "idle", SubResource("AnimationNodeStateMachineTransition_mq5v4"), "idle", "move", SubResource("AnimationNodeStateMachineTransition_2f6ne"), "do", "idle", SubResource("AnimationNodeStateMachineTransition_drxnt"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_apqhs"), "death", "End", SubResource("AnimationNodeStateMachineTransition_6xpo2")]
-graph_offset = Vector2(35.890575, -58)
+graph_offset = Vector2(-35.109425, -6.941429)
 
 [node name="AnimationTree" type="AnimationTree" unique_id=2069699936]
 active = false

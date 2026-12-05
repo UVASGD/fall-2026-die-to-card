@@ -21,7 +21,7 @@ enum INTENT_TYPE {
 }
 #animation stuff
 @onready var AniTree : AnimationTree = $AnimationTree 
-@onready var sprite: Sprite2D = $Sprite2D
+
 
 enum UNIT_CLASS {
 	NULL, #lack of class (THIS IS IMPORTANT! DON'T DELETE THIS!)
@@ -58,8 +58,11 @@ func take_damage(damage : int):
 		health_display.text = str(health)
 	if new_health == 0:
 		die()
+	else:
+		AniTree.play_animation("hurt")
 
 func die(): #TODO: fill in death animation trigger
+	AniTree.play_animation("death")
 	CombatManager.combat_grid.unit_grid.erase(location)
 	queue_free()
 
