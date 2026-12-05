@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bfhurlbwoqjdq"]
+
+[ext_resource type="Script" uid="uid://0jh23rneaost" path="res://combat/unit/animation.gd" id="1_fx88v"]
+[ext_resource type="AnimationLibrary" uid="uid://b6yxhl6s0nivb" path="res://assets/animations/libraries/default_unit.tres" id="2_15ehm"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dpgpm"]
+animation = &"default_unit/death"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ymvjx"]
+animation = &"default_unit/do"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jfbka"]
+animation = &"default_unit/hurt"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5bm46"]
+animation = &"default_unit/idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8qky7"]
+animation = &"default_unit/move"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_wb6sv"]
+switch_mode = 2
+advance_mode = 2
+advance_condition = &"die"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gls02"]
+advance_condition = &"hurt"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1jwxw"]
+advance_condition = &"do_somthing"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6d0mv"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mq5v4"]
+switch_mode = 2
+advance_mode = 2
+advance_condition = &"stop_doing"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2f6ne"]
+advance_condition = &"moving"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_drxnt"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_apqhs"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6xpo2"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_wsc3n"]
+states/End/position = Vector2(884, 118)
+states/Start/position = Vector2(71, 118)
+states/death/node = SubResource("AnimationNodeAnimation_dpgpm")
+states/death/position = Vector2(705, 118)
+states/do/node = SubResource("AnimationNodeAnimation_ymvjx")
+states/do/position = Vector2(380, -1)
+states/hurt/node = SubResource("AnimationNodeAnimation_jfbka")
+states/hurt/position = Vector2(544, 118)
+states/idle/node = SubResource("AnimationNodeAnimation_5bm46")
+states/idle/position = Vector2(253, 118)
+states/move/node = SubResource("AnimationNodeAnimation_8qky7")
+states/move/position = Vector2(380, 237)
+transitions = ["hurt", "death", SubResource("AnimationNodeStateMachineTransition_wb6sv"), "idle", "hurt", SubResource("AnimationNodeStateMachineTransition_gls02"), "idle", "do", SubResource("AnimationNodeStateMachineTransition_1jwxw"), "hurt", "idle", SubResource("AnimationNodeStateMachineTransition_6d0mv"), "move", "idle", SubResource("AnimationNodeStateMachineTransition_mq5v4"), "idle", "move", SubResource("AnimationNodeStateMachineTransition_2f6ne"), "do", "idle", SubResource("AnimationNodeStateMachineTransition_drxnt"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_apqhs"), "death", "End", SubResource("AnimationNodeStateMachineTransition_6xpo2")]
+graph_offset = Vector2(35.890575, -58)
+
+[node name="AnimationTree" type="AnimationTree" unique_id=2069699936]
+active = false
+root_node = NodePath(".")
+tree_root = SubResource("AnimationNodeStateMachine_wsc3n")
+anim_player = NodePath("AnimationPlayer")
+parameters/conditions/die = false
+parameters/conditions/do_somthing = false
+parameters/conditions/hurt = false
+parameters/conditions/moving = false
+parameters/conditions/stop_doing = false
+script = ExtResource("1_fx88v")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2123248030]
+libraries/default_unit = ExtResource("2_15ehm")

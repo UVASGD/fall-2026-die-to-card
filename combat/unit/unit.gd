@@ -7,6 +7,11 @@ extends Node2D
 #WARNING: when instancing a unit scene, please remember to replace the unit data
 #         of the instance, the unit data here is generic (default)
 
+@export var sprite_sheet: Texture2D
+@onready var sprite2d: Sprite2D = $Sprite2D
+
+
+
 enum INTENT_TYPE {
 	NULL, #this is just default or no type, I couldn't come up with a better name
 	ATTACK,
@@ -14,19 +19,43 @@ enum INTENT_TYPE {
 	HEAL,
 	MOVE
 }
+#animation stuff
+@onready var AniTree : AnimationTree = $AnimationTree 
+@onready var sprite: Sprite2D = $Sprite2D
+
+enum UNIT_CLASS {
+	NULL, #lack of class (THIS IS IMPORTANT! DON'T DELETE THIS!)
+	NONE, #default class
+	WARRIOR,
+	TANK,
+	HEALER,
+	SCOUT
+}
 
 @export var unit_data : UnitData
 #this is the display for the unit in the unit selection gui
 @export var select_icon : Texture2D = null #NOTE: we could also make this animation later...
 @export var intent_display : UnitIntentsDisplay = null
+@export var health_display : Label = null
+
+#combat stuff
 var health : int
 var location : Vector2i
 var statuses : Array[String] #TODO: make this work when I setup buffs/debuffs
-var enemy : bool = false
-var intent_card : ActionCard = null
+var enemy : bool
+var intent_actions : Array[CardAction] = []
+
+func _ready() -> void:
+	health = unit_data.max_health
+	enemy = unit_data.is_enemy
+	if health_display != null:
+		health_display.text = str(health)
+
 
 func take_damage(damage : int):
 	var new_health = max(0,health - damage)
+	if health_display != null:
+		health_display.text = str(health)
 	if new_health == 0:
 		die()
 
@@ -36,10 +65,29 @@ func die(): #TODO: fill in death animation trigger
 
 func heal(healing: int):
 	health = min(unit_data.max_health,health + healing)
+	if health_display != null:
+		health_display.text = str(health)
 
 func deploy(coords : Vector2i):
 	CombatManager.combat_grid.add_child(self)
-	CombatManager.combat_grid.deploy_unit(self,coords)
+	CombatManager.combat_grid.move_unit(self,coords,true)
 
-func move(coords : Vector2i):
-	CombatManager.combat_grid.move_unit(self,coords)
+##displays the intents you desire
+func set_intents(actions : Array[CardAction]) -> bool:
+	if unit_data.intent_slots <= intent_actions.size():
+		return false
+	for i in actions:
+		intent_display.display_intent(i.intent_type,i.value)
+		intent_actions.append(i)
+	return true
+
+##remove a specific intents
+func remove_intents(actions : Array[CardAction]):
+	for i in actions:
+		intent_display.clear_intent(i.intent_type,i.value)
+		intent_actions.erase(i)
+
+##wipes the intent display clean
+func clear_intents():
+	intent_display.clear_intents()
+	intent_actions.clear()
