@@ -26,3 +26,6 @@ func update_player_health(value : int):
 func update_reserves(value : int):
 	player_reserves_display.text = "Reserves: %s" % value
 	unit_selection.check_affordable()
+
+func _on_button_pressed():
+	CombatManager.progress_phase()

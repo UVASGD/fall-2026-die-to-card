@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://lryi1lexk6ai"]
+
+[ext_resource type="Script" uid="uid://oehp8wxrgocl" path="res://combat/unit/unit.gd" id="1_nmqw4"]
+[ext_resource type="Script" uid="uid://bvoibweo8641m" path="res://combat/unit/unit_data.gd" id="2_dlt1l"]
+[ext_resource type="Texture2D" uid="uid://dwcrxkxk8np4a" path="res://icon.svg" id="3_cj36v"]
+[ext_resource type="Texture2D" uid="uid://cogdatgn8gda5" path="res://assets/art/unit/blue wizard guy unit.png" id="4_dlt1l"]
+[ext_resource type="PackedScene" uid="uid://b3yx6xnubrg0e" path="res://combat/unit/intent_display.tscn" id="4_ywnhj"]
+[ext_resource type="Script" uid="uid://bcbasl5emgwx0" path="res://combat/unit/intent_display.gd" id="5_d0u5p"]
+[ext_resource type="PackedScene" uid="uid://bfhurlbwoqjdq" path="res://combat/unit/animation.tscn" id="6_ephrp"]
+[ext_resource type="AnimationLibrary" uid="uid://de2opd5irp8o2" path="res://assets/animations/libraries/mage.tres" id="8_cj36v"]
+
+[sub_resource type="Resource" id="Resource_i6tik"]
+resource_local_to_scene = true
+script = ExtResource("2_dlt1l")
+unit_uid = "uid://b0c8ob13otbsf"
+name = "base"
+max_health = 7
+speed = 7
+defense = 7
+metadata/_custom_type_script = "uid://bvoibweo8641m"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mrl5x"]
+atlas = ExtResource("3_cj36v")
+region = Rect2(52, 70, 24, 24)
+
+[sub_resource type="Animation" id="Animation_ywnhj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [9]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d0u5p"]
+_data = {
+&"RESET": SubResource("Animation_ywnhj")
+}
+
+[node name="BaseUnit" type="Node2D" unique_id=793741451 node_paths=PackedStringArray("intent_display", "health_display")]
+script = ExtResource("1_nmqw4")
+unit_data = SubResource("Resource_i6tik")
+select_icon = SubResource("AtlasTexture_mrl5x")
+intent_display = NodePath("IntentDisplay")
+health_display = NodePath("HealthLabel")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=746202254]
+z_index = -1
+position = Vector2(-1, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_dlt1l")
+hframes = 11
+vframes = 5
+frame = 9
+
+[node name="HealthLabel" type="Label" parent="." unique_id=462204342]
+visible = false
+offset_left = -30.0
+offset_right = -2.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "123"
+horizontal_alignment = 1
+
+[node name="IntentDisplay" parent="." unique_id=1846889741 instance=ExtResource("4_ywnhj")]
+visible = false
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("5_d0u5p")
+
+[node name="AnimationTree" parent="." unique_id=2069699936 instance=ExtResource("6_ephrp")]
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=892232546]
+libraries/ = SubResource("AnimationLibrary_d0u5p")
+libraries/mage = ExtResource("8_cj36v")

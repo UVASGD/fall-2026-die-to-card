@@ -161,13 +161,25 @@ func move_unit(unit : Unit, destination : Vector2i, deployment : bool = false) -
 	if !check_coords_movable_to(destination): return false
 	
 	unit_grid.erase(unit.location)
-	unit.location = destination
-	unit_grid.set(destination,unit)
-	var move_tween : Tween = unit.create_tween().bind_node(unit)
-	#TODO: tweak this tween at some point to make the anim good
-	#TODO: also trigger movement animation in unit here
-	move_tween.tween_property(unit,"position",terrain_map.map_to_local(destination),unit.unit_data.speed/3.0)
-	#unit.position = Vector2i(terrain_map.map_to_local(destination))
+	unit.location = new_coords
+	unit_grid.set(new_coords,unit)
+	if deployment:
+		if not unit in get_children():
+			add_child(unit)
+		#TODO: add in deployment animation here!
+		unit.position = Vector2i(terrain_map.map_to_local(new_coords))
+	else:
+		#animation move
+		unit.AniTree.play_animation("move")
+		
+		#move unit
+		var move_tween : Tween = unit.create_tween().bind_node(unit)
+		#TODO: tweak this tween at some point to make the anim good
+		#TODO: also trigger movement animation in unit here
+		move_tween.tween_property(unit,"position",terrain_map.map_to_local(new_coords),unit.unit_data.speed/3.0)
+		move_tween.finished.connect(
+			func(): unit.AniTree.play_animation("idle")
+		)
 	return true
 
 # deployment; practically identical to move_unit but for clarity

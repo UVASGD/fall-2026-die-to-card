@@ -9,6 +9,8 @@ const LEVELS : Dictionary[StringName,String] = {
 	&"THE_DOOR": "uid://dtrmbiyw5vt1a",
 	&"THE_FLOOR": "uid://b1c6c22dfnjuv"
 }
+	&"char_select" : "uid://cpat5yu3so1ep",
+	}
 
 #const BACK_LEVELS : Dictionary[String,StringName] = {
 	#"uid://be8uufjh0lvxv" : &"titlescreen",
@@ -21,12 +23,16 @@ const OVERLAYS : Dictionary[StringName,String] = {
 	&"combat_menu": "uid://b4720mj7xepuf",
 	&"THE_DOOR_MENU": "uid://c3mpruqqukkdt"
 }
+	&"char_menu": 'uid://cuklfad57bfmo',
+	}
 
 const BACK_OVERLAYS : Dictionary[String,StringName] = {
 	"uid://c08m6jqvkj53w": &"titlescreen_menu",
 	"uid://bfc6oo33uoifm": &"blank_transition",
 	"uid://b4720mj7xepuf": &"combat_menu",
 	"uid://c3mpruqqukkdt": &"THE_DOOR_MENU"
+	"uid://cuklfad57bfmo": &"char_menu",
+	
 }
 
 ## call this to obtain level uid safely

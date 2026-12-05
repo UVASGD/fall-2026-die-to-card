@@ -1,13 +1,24 @@
 [gd_resource type="Resource" script_class="UnitData" format=3 uid="uid://dbj37qa83hwv"]
 
 [ext_resource type="Script" uid="uid://bvoibweo8641m" path="res://combat/unit/unit_data.gd" id="1_3bqg4"]
+[ext_resource type="Script" uid="uid://bcjawcoj5h5uk" path="res://combat/unit/card_action.gd" id="1_a31kp"]
+
+[sub_resource type="Resource" id="Resource_t8o3e"]
+script = ExtResource("1_a31kp")
+text = "commit bomb"
+args = Array[String](["\"all\"", "\"square\"", "Vector2i(3,3)", "Vector2i(-1,-1)"])
+value = 3
+intent_type = 1
+metadata/_custom_type_script = "uid://bcjawcoj5h5uk"
 
 [resource]
 script = ExtResource("1_3bqg4")
 unit_uid = "uid://dycfwc7itxmk8"
 name = "bomb"
-max_health = 1
-speed = 1
-defense = 1
-cost = 1
+max_health = 2
+speed = 2
+defense = 3
+luck = 0.05
+auto_action = SubResource("Resource_t8o3e")
+cost = 5
 metadata/_custom_type_script = "uid://bvoibweo8641m"

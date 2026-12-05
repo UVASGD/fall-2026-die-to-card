@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b4720mj7xepuf"]
 
 [ext_resource type="Script" uid="uid://dyea75yddwhtg" path="res://overlay/menus/combat/combat_menu.gd" id="1_x5qjl"]
-[ext_resource type="Script" uid="uid://b1uir1m3n0nqi" path="res://overlay/menus/combat/dice_manager.gd" id="2_7xm5a"]
+[ext_resource type="Theme" uid="uid://daa3l60i5i78n" path="res://assets/ui/base_card_theme.tres" id="2_7xm5a"]
 [ext_resource type="Script" uid="uid://niohug5vhf6x" path="res://overlay/menus/combat/card_manager.gd" id="2_30mjt"]
 [ext_resource type="Script" uid="uid://b3w4nbnl71wm1" path="res://overlay/menus/combat/unit_selection.gd" id="2_x5qjl"]
 [ext_resource type="Script" uid="uid://dfsnd7wkofwqn" path="res://overlay/menus/combat/tooltip.gd" id="3_hily0"]
@@ -38,13 +38,14 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
+offset_left = -227.0
+offset_right = 230.0
 offset_bottom = 40.0
 grow_horizontal = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="DiceRiver" unique_id=1883693227]
 layout_mode = 2
+theme = ExtResource("2_7xm5a")
 
 [node name="PlayerMarginContainer" type="MarginContainer" parent="DiceRiver/HBoxContainer" unique_id=515182447]
 layout_mode = 2
@@ -70,6 +71,15 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="EnemyPool" type="PanelContainer" parent="DiceRiver/HBoxContainer/EnemyMarginContainer" unique_id=627501786]
+[node name="Button" type="Button" parent="DiceRiver/HBoxContainer" unique_id=217655727]
+layout_mode = 2
+size_flags_horizontal = 3
+theme = ExtResource("2_7xm5a")
+text = "Next
+Turn
+"
+
+[node name="EnemyPool" type="PanelContainer" parent="DiceRiver/HBoxContainer" unique_id=627501786]
 custom_minimum_size = Vector2(160, 40)
 layout_mode = 2
 
@@ -326,5 +336,6 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
+[connection signal="pressed" from="DiceRiver/HBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="CenterOffset/VBoxContainer/SelectConfirmButton" to="PlayerBar/HBoxContainer/CardManager" method="_on_select_confirm_button_pressed"]
 [connection signal="item_selected" from="PlayerBar/HBoxContainer/DESpace/UnitSelection" to="PlayerBar/HBoxContainer/DESpace/UnitSelection" method="_on_item_selected"]

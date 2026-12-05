@@ -4,28 +4,52 @@ const animation_nodes_names : Array[String] = ["idle","move","hurt","do","death"
 
 @export var animation_library : AnimationLibrary
 @export var sprite2d : Sprite2D
+@export var unit : Unit
 @onready var animation_player : AnimationPlayer = $AnimationPlayer
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	active = false
-	sprite2d.reparent.call_deferred(self)
+
 	await get_tree().process_frame
 
-	animation_player.add_animation_library("new",animation_library)
+	# Set animation roots to BaseUnit
+	root_node = NodePath("..")
+	animation_player.root_node = NodePath("../..")
 
-	active = true
-	var state_machine : AnimationNodeStateMachine = tree_root as AnimationNodeStateMachine
+	animation_player.add_animation_library("new", animation_library)
+
+	var state_machine = tree_root as AnimationNodeStateMachine
+
 	if not state_machine:
 		return
-	for i : String in animation_nodes_names:
+
+	for i in animation_nodes_names:
 		if state_machine.has_node(i):
-			var node= state_machine.get_node(i)
+			var node = state_machine.get_node(i)
+
 			if node is AnimationNodeAnimation:
 				change_animation_node(node, i)
+
 	fix_animation_paths()
-	debug_animation()
+
+	animation_player.clear_caches()
+	clear_caches()
+
+	active = true
+
+	var playback = get("parameters/playback")
+	playback.start("idle")
+	if unit.unit_data.is_enemy:
+		unit.sprite2d.flip_h = !unit.sprite2d.flip_h
+		print("flip")
+			
+
+
+func play_animation(anim_name: String) -> void:
+	var playback: AnimationNodeStateMachinePlayback = get("parameters/playback")
+	playback.travel(anim_name)
 
 func change_animation_node(node : AnimationNode, anim_name : String) -> void:
 	node.animation = "new/" + anim_name

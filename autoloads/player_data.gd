@@ -12,11 +12,6 @@ var reserves_max : int = 3
 var health_max : int = 10
 var health : int = health_max #out of max, saves health loss between encounters
 
-func _ready():
-	#for debug purposes, got to move this init somewhere else soon
-	var baseset : Playset = load("uid://b2datigqkegl2")
-	load_playset(baseset)
-
 ### Loads playset (to be used with save loading or starting up a run)
 func load_playset(playset : Playset):
 	player_cards = playset.deck
