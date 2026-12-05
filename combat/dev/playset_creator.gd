@@ -14,7 +14,8 @@ extends Control
 ## 1) Attach Unit Scene to UnitContainer (Drag n Drop it in)
 
 ## ADDING DICE:
-## 1) make dice first TODO this
+## 1) Add DiceData resources to the Dice array in the inspector
+## 2) Load Dice to preview them, then save the playset
 
 # This can be used both for player playsets and combat encounter playsets
 
@@ -27,6 +28,8 @@ extends Control
 @export_tool_button("Load Units","Load") var units_load : Callable = load_units
 @export_tool_button("Clear Units","Clear") var units_clear : Callable = clear_units
 @export_category("Dice")
+@export var dice : Array[DiceData] = []
+@export_tool_button("Load Dice","Load") var dice_load : Callable = load_dice
 @export_tool_button("Clear Dice","Clear") var dice_clear : Callable = clear_dice
 @export_category("Playset Resource")
 @export var resource_name : String = ""
@@ -42,6 +45,13 @@ extends Control
 @onready var creator_unit : PackedScene = preload("uid://de0bmrbxmr01y")
 @onready var creator_card : PackedScene = preload("uid://b3xsaatsnykpn")
 @onready var card_display : PackedScene = preload("uid://b8nnn0fw630u5")
+@onready var dice_display : PackedScene = preload("uid://bxwmuxd4haroi")
+const DICE_TEXTURES = [
+	preload("res://assets/art/dieses/red_standalone.png"),
+	preload("res://assets/art/dieses/yellow_standalone.png"),
+	preload("res://assets/art/dieses/blue_standalone.png"),
+	preload("res://assets/art/dieses/nc_standalone.png")
+]
 
 #region cards
 ## add a creator card to the holder
@@ -111,7 +121,30 @@ func clear_units():
 
 func clear_dice():
 	if Engine.is_editor_hint():
-		pass #TODO: dis
+		dice.clear()
+		for die in dice_container.get_children():
+			if die is Dice:
+				die.queue_free()
+
+func load_dice():
+	if Engine.is_editor_hint():
+		for die in dice_container.get_children():
+			if die is Dice:
+				die.queue_free()
+		for die_data in dice:
+			if die_data == null:
+				push_error("Playset dice entries cannot be empty.")
+				continue
+			var color_index: int = die_data.color
+			if color_index < 0 or color_index >= DICE_TEXTURES.size():
+				push_error("Playset die has an invalid color.")
+				continue
+			var die: Dice = dice_display.instantiate() as Dice
+			die.die_data = die_data
+			var die_icon: TextureRect = die.get_node("draggable_element/Icon") as TextureRect
+			die_icon.texture = DICE_TEXTURES[color_index]
+			dice_container.add_child(die, true)
+			die.set_owner(get_tree().edited_scene_root)
 
 ## one way stop to clear town :P
 func clear_all():
@@ -132,6 +165,7 @@ func save_playset():
 		for i in creator_unit_holder.get_children():
 			if i is PlaysetCreatorUnit:
 				new_ps.units.append(i.unit_data)
+		new_ps.dice = dice.duplicate()
 		var error : Error = ResourceSaver.save(new_ps,"res://data/playsets/"+String(resource_name)+".tres")
 		if error != Error.OK:
 			print(error)
@@ -141,6 +175,7 @@ func load_playset():
 	if Engine.is_editor_hint():
 		clear_all()
 		var loaded_playset : Playset = load("res://data/playsets/"+String(resource_name)+".tres")
+		dice = loaded_playset.dice.duplicate()
 		var creator_deck : Array[ActionCard] = [] # reducing creator clutter
 		for i in loaded_playset.deck: #cards
 			if not i in creator_deck:
@@ -155,4 +190,5 @@ func load_playset():
 			new_creator_unit.name = i.name
 		load_cards()
 		load_units()
+		load_dice()
 #endregion

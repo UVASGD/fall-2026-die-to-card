@@ -51,9 +51,6 @@ theme = ExtResource("2_7xm5a")
 
 [node name="PlayerMarginContainer" type="MarginContainer" parent="DiceRiver/HBoxContainer" unique_id=515182447]
 layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_bottom = 10
 
 [node name="PlayerPool" type="PanelContainer" parent="DiceRiver/HBoxContainer/PlayerMarginContainer" unique_id=257565817]
 custom_minimum_size = Vector2(160, 40)
@@ -66,11 +63,6 @@ theme_override_colors/scroll_hint_horizontal_color = Color(0, 0, 0, 0)
 theme_override_styles/panel = SubResource("StyleBoxEmpty_sajfq")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_qd50v")
 scroll_horizontal_by_default = true
-[node name="Label" type="Label" parent="DiceRiver/HBoxContainer/PlayerPool" unique_id=462974651]
-modulate = Color(1, 1, 1, 0.16862746)
-layout_mode = 2
-text = "Player Dice"
-horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="DiceRiver/HBoxContainer/PlayerMarginContainer/PlayerPool/ScrollContainer" unique_id=188429296]
 z_index = 99
@@ -91,15 +83,24 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="Label" type="Label" parent="DiceRiver/HBoxContainer/EnemyMarginContainer/EnemyPool" unique_id=2117232478]
-[node name="Label" type="Label" parent="DiceRiver/HBoxContainer/EnemyPool" unique_id=2117232478]
-modulate = Color(1, 1, 1, 0.16862746)
 layout_mode = 2
-text = "Enemy Dice"
-horizontal_alignment = 1
+text = "boooooooop"
 
 [node name="DiceManager" type="Node" parent="DiceRiver" unique_id=904571539 node_paths=PackedStringArray("dice_drag_layer")]
 script = ExtResource("3_7bkxc")
 dice_drag_layer = NodePath("../../DiceDragLayer")
+
+[node name="DiceRiver_HBoxContainer_PlayerPool#Label" type="Label" parent="." unique_id=462974651]
+modulate = Color(1, 1, 1, 0.16862746)
+layout_mode = 0
+text = "Player Dice"
+horizontal_alignment = 1
+
+[node name="DiceRiver_HBoxContainer_EnemyPool#Label" type="Label" parent="." unique_id=1758551471]
+modulate = Color(1, 1, 1, 0.16862746)
+layout_mode = 0
+text = "Enemy Dice"
+horizontal_alignment = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1661193295]
 layout_mode = 1

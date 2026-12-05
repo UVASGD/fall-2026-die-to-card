@@ -313,14 +313,11 @@ func select_card(selected : ActionCardDisplay):
 				player_hand.erase(selected)
 				_update_hand()
 				_update_select_spread()
-				# designates the button as the dice slot because
-				# there's a button in the card vvv \_("/)_/ vvv
-				var actions = selected.action_box.get_children()
-				for i in actions: 
-					dice_manager.append_dest(i.dice_slot)
-				# done?
-				#TODO: insert diceslot filling stuff RIGHT HERE!
-				#
+				var dice_destinations: Array[Control] = []
+				for action in selected.action_box.get_children():
+					if action is ActionCardDisplayAction and action.dice_slot.visible:
+						dice_destinations.append(action.dice_slot)
+				dice_manager.set_destinations(dice_destinations)
 			else:
 				return #no do thing if thing is full
 		SELECT_MODE.DISCARD:
@@ -330,11 +327,13 @@ func select_card(selected : ActionCardDisplay):
 func deselect_cards(selected : Array[ActionCardDisplay], destination : DESTINATION) -> void:
 	for i : ActionCardDisplay in selected:
 		if i in selected_cards: #safety catch!
+			dice_manager.return_dice_from_card(i)
+			dice_manager.clear_destinations()
+			i.disable_actions()
 			match destination:
 				DESTINATION.HAND:
 					player_hand.append(i)
 					_connect_hand_signals(i)
-					i.disable_actions()
 					i.focus = false
 					_update_hand()
 				DESTINATION.DISCARD:
@@ -398,14 +397,38 @@ func _on_select_confirm_button_pressed() -> void:
 func command_unit(unit : Unit) -> void:
 	if command_ready:
 		var focus_actions : Array[CardAction] = []
-		var selected_actions : Array[CardAction] = selected_cards.get(0).action_card.actions.values()
-		for i in selected_actions:
-			if i.focus:
-				focus_actions.append(i)
+		var used_dice: Array[Dice] = []
+		var selected_card: ActionCardDisplay = selected_cards.get(0)
+		for action_display in selected_card.action_box.get_children():
+			if not action_display is ActionCardDisplayAction:
+				continue
+			var action: ActionCardDisplayAction = action_display
+			if not action.card_action.focus:
+				continue
+			var resolved_action: CardAction = action.card_action.duplicate(true)
+			var die := action.get_slotted_die()
+			if action.requires_die() and die == null:
+				continue
+			if die != null:
+				var roll: Variant = die.use()
+				if roll == null:
+					continue
+				resolved_action.value += int(roll)
+				resolved_action.used_die = die
+				used_dice.append(die)
+			focus_actions.append(resolved_action)
+		if focus_actions.is_empty():
+			print("please select an intent")
+			return
 		if unit.set_intents(focus_actions):
+			for die in used_dice:
+				die.draggable_element.disabled = true
+				die.draggable_element.destinations.clear()
 			deselect_cards(selected_cards,DESTINATION.DISCARD)
 			command_ready = false
 		else:
+			for die in used_dice:
+				die.used = false
 			print("unit cannot hold this many (additional) intents")
 			#TODO: put up a ui thingy here letting people know of the issue
 #endregion

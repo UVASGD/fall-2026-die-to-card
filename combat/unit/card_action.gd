@@ -14,8 +14,10 @@ enum ACTION_TYPE {
 ##action values, leave null if event
 @export var value : int = 0 #strength of action
 @export var intent_type : Unit.INTENT_TYPE = Unit.INTENT_TYPE.NULL
-@export var diceslot : Dictionary = {} #not necessary for autocards! make it null!
+## Empty means no die is required; a color key restricts it (default color: yellow).
+@export var diceslot : Dictionary = {}
 var focus : bool = false #if the player is using this action (active/not)
+var used_die: Dice
 ##event values, leave null if action
 @export var command : String = ""
 

@@ -35,7 +35,6 @@ toggle_mode = true
 texture_normal = SubResource("AtlasTexture_tlxkr")
 texture_pressed = SubResource("AtlasTexture_moqmk")
 script = ExtResource("4_moqmk")
-color = 0
 
 [node name="ActionText" type="Label" parent="." unique_id=334802928]
 texture_filter = 3

@@ -13,27 +13,51 @@ const DICE = preload("uid://bxwmuxd4haroi")
 
 func set_destinations(new_destinations: Array[Control]) -> void:
 	destinations = new_destinations
-	for die in dice_container.get_children():
-		die.draggable_element.destinations = destinations
+	for child in dice_container.get_children():
+		if child is Dice:
+			child.draggable_element.destinations = destinations
 
 func clear_destinations():
-	for die in dice_container.get_children():
-		die.draggable_element.destinations = []
+	destinations.clear()
+	for child in dice_container.get_children():
+		if child is Dice:
+			child.draggable_element.destinations.clear()
 
 func append_dest(dest: Control) -> void:
-	for die in dice_container.get_children():
-		die.draggable_element.destinations.append(dest)
+	if not destinations.has(dest):
+		destinations.append(dest)
+	for child in dice_container.get_children():
+		if child is Dice:
+			child.draggable_element.destinations = destinations
 
-func add_die(die_data):
-	var dice = DICE.instantiate()
+func add_die(die_data: DiceData) -> Dice:
+	if die_data == null:
+		push_error("Cannot add a die without DiceData.")
+		return null
+	var dice: Dice = DICE.instantiate() as Dice
 	dice.die_data = die_data
 	dice_container.add_child(dice)
 	
 	if not disabled:
 		dice.draggable_element.destinations = destinations
 		dice.draggable_element.drag_layer = dice_drag_layer
-	
-	print("Printing Children! From dice manager.")
-	print(dice_container.get_children())
-	print("Done printing children.")
-	
+
+	return dice
+
+func return_dice_from_card(card: ActionCardDisplay) -> void:
+	for action in card.action_box.get_children():
+		if action is ActionCardDisplayAction:
+			var die : Dice = action.get_slotted_die()
+			if die != null:
+				die.reparent(dice_container, false)
+				die.position = Vector2.ZERO
+				die.draggable_element.dragging = false
+				die.draggable_element.destinations = destinations
+				die.draggable_element.disabled = die.used
+
+func release_die(die: Dice) -> void:
+	if not is_instance_valid(die):
+		return
+	die.used = false
+	die.draggable_element.disabled = false
+	die.draggable_element.destinations = destinations

@@ -71,7 +71,6 @@ var enemy_reserves_max : int = 10
 var enemy_difficulty : float = 0.5
 #endregion
 
-var selected_dice : Control = null  #TODO: Fix this (when I get to it)
 var intent_queues : Dictionary[Unit.INTENT_TYPE,Array] = {}
 
 #handling player interaction with the grid (DEPLOY,COMMAND)
@@ -258,6 +257,7 @@ func process_intent(intent : Array):
 	var unit_coords : Vector2i
 	var unit : Unit = intent.get(2)
 	if combat_grid.unit_grid.find_key(unit) == null:
+		_release_action_die(card_action)
 		return #dead!
 	unit_coords = combat_grid.unit_grid.find_key(unit)
 	assert(card_action != null,"Provided null card action! No intent processing")
@@ -303,6 +303,12 @@ func process_intent(intent : Array):
 					elif i == "enemy_command":
 						enemy_health -= card_action.value
 	unit.remove_intents([card_action])
+	_release_action_die(card_action)
+
+func _release_action_die(action: CardAction) -> void:
+	if action.used_die != null:
+		combat_menu.dice_manager.release_die(action.used_die)
+		action.used_die = null
 
 func args_to_targets(intent : Array, enemy : bool) -> Array:
 	var targets : Array = []

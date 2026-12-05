@@ -5,8 +5,14 @@ extends Control
 @export var drag_layer: Control
 @export var die_data: DiceData
 
+const RED_TEXTURE = preload("res://assets/art/dieses/red_standalone.png")
+const YELLOW_TEXTURE = preload("res://assets/art/dieses/yellow_standalone.png")
+const BLUE_TEXTURE = preload("res://assets/art/dieses/blue_standalone.png")
+const NEUTRAL_TEXTURE = preload("res://assets/art/dieses/nc_standalone.png")
+
 #var die = load()
 @onready var draggable_element: Control = $draggable_element
+@onready var die_icon: TextureRect = $draggable_element/Icon
 
 # things
 var values : Array
@@ -14,13 +20,16 @@ var weights : Array
 var luck : float
 var color : COLOR
 
-var sides: int = len(values)
+var sides: int
 var rolled_number : int
 var used : bool
-var hasWeights = len(weights) != 0
+var hasWeights: bool
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	if die_data == null:
+		push_error("Dice scene requires DiceData.")
+		return
 	draggable_element.destinations = destinations
 	draggable_element.drag_layer = drag_layer
 		#$die.global_position = slot.global_position
@@ -29,10 +38,20 @@ func _ready() -> void:
 	luck = die_data.luck
 	color = die_data.color
 	used = die_data.used
-	assert(len(weights) == len(values) or not hasWeights, 
-		("You must have the same number of weights and values on a die." + toString()))
-	assert(not hasWeights or abs(weights.reduce(func(accum, weight): return accum + weight) - 1) < 0.05, 
-		("Die weights must sum to 1." + toString()))
+	sides = values.size()
+	hasWeights = not weights.is_empty()
+	match color:
+		COLOR.RED:
+			die_icon.texture = RED_TEXTURE
+		COLOR.YELLOW:
+			die_icon.texture = YELLOW_TEXTURE
+		COLOR.BLUE:
+			die_icon.texture = BLUE_TEXTURE
+		COLOR.NONE:
+			die_icon.texture = NEUTRAL_TEXTURE
+	assert(not values.is_empty(), "A die must have at least one value.")
+	assert(not hasWeights or (weights.size() == values.size() and abs(weights.reduce(func(accum, weight): return accum + weight) - 1) < 0.05),
+		("Die weights must match the values and sum to 1." + toString()))
 	
 
 enum COLOR {
@@ -48,6 +67,8 @@ func set_values_as_range(min:int,max:int,excluded_values: Array = []):
 	for val in excluded_values:
 		values.erase(val)
 	sides = len(values)
+	if die_data != null:
+		die_data.values = values
 	if hasWeights and len(weights) != len(values):
 		push_error("Please ensure dice have the same number of weights and values")
 
@@ -56,11 +77,15 @@ func set_weights(_weights: Array):
 	assert(dnhw or len(_weights) == sides, "Must have empty weights or as many weigths as values")
 	weights = _weights
 	hasWeights = !dnhw
+	if die_data != null:
+		die_data.weights = weights
 
 func set_values(_values: Array):
 	assert(len(_values) > 0, "Please have at least one side on the die.")
 	values = _values
 	sides = len(values)
+	if die_data != null:
+		die_data.values = values
 	if hasWeights and len(weights) != len(values):
 		push_error("Please ensure dice have the same number of weights and values")
 
@@ -100,43 +125,28 @@ func getTupleIntervals():
 func getNthValue(n): # returns from the n-1th index of values: starts at 1.
 	return values[n-1]
 ###										rolling functions
-func roll():
-	rolled_number = randi_range(1,sides)
+func _roll(lucky: bool = false) -> Variant:
+	if die_data == null:
+		push_error("Cannot roll a die without DiceData.")
+		return null
+	var index := die_data.get_roll_index(lucky)
+	if index < 0:
+		return null
+	rolled_number = index + 1
 	used = true
-	return getNthValue(rolled_number)
+	return values[index]
+
+func roll():
+	return _roll()
 
 func weighted_roll():
-	var roll: float = randf()  # 0.0 <= roll < 1.0
-	var cumulative: float = 0.0
-
-	for x in range(1, sides + 1):
-		var probability: float = 1 / sides
-		cumulative += probability
-
-		if roll < cumulative:
-			return getNthValue(x)
-	
-	return sides #fallback
+	return _roll()
 
 func lucky_roll(): #uses a calculus-esque approach to tilt probabilities towards one side or the other
-	var max_tilt: float = 2/(sides**2 - sides) # maximum absolute tilt such that integral from 1 to sides of side probabilities = 100% and all positive
-	var tilt = luck * max_tilt;
-	var roll: float = randf()  # 0.0 <= roll < 1.0
-	var cumulative: float = 0.0
-
-	for x in range(1, sides + 1):
-		var probability: float = tilt * (x - (sides + 1) / 2) + 1 / sides
-		cumulative += probability
-
-		if roll < cumulative:
-			return getNthValue(x)
-	
-	return sides #fallback
+	return _roll(true)
 
 func use(lucky: bool = false):
-	if lucky:
-		return lucky_roll()
-	return roll()
+	return _roll(lucky)
 
 func toString():
 	var s = ("Dice: \nValues: " + str(values) + "\nWeights: " + str(weights) + 

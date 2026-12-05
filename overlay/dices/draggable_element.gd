@@ -55,11 +55,18 @@ func start_drag() -> bool:
 	if destinations.is_empty():
 		push_error("Assign at least one Destination.")
 		return false
+
+	original_parent = get_parent().get_parent()
+	original_position = get_parent().position
+	original_index = get_parent().get_index()
+	var current_slot := original_parent as Control
+	if current_slot != null and current_slot.get_parent().has_method("_on_dice_button_toggled"):
+		current_slot.get_parent()._on_dice_button_toggled(false)
+
 	print("after. now dragging = true")
 	dragging = true
 
 	drag_offset = get_global_mouse_position() - global_position
-	original_position = position
 	original_z_index = z_index
 	
 	reparent_parent(drag_layer, true)
@@ -81,11 +88,12 @@ func finish_drag() -> void:
 	for dest in destinations:
 		if is_instance_valid(dest):
 			if dest.get_global_rect().has_point(get_global_mouse_position()):
-				print("Overlapped destination: ", dest.name)
+				print("slot", dest.get("color"))
+				print("dice", get_parent().color)
 				if get_dice_children(dest) > 0:
 					print("Destination ", dest.name, " contains ", get_dice_children(dest), " dice at the destination. 
 					Skipping destination and searching for other destination at mouse position.")
-				elif get_parent().canGoInSlot(dest):
+				elif not get_parent().canGoInSlot(dest):
 					print("Destination ", dest.name, " has a color that does not accept
 					dice of your color. A colorist little slot.")
 				else:
@@ -95,14 +103,19 @@ func finish_drag() -> void:
 
 	if target_slot:
 		reparent_parent(target_slot, false)
+		get_parent().position = Vector2.ZERO
 		position = Vector2.ZERO
 		z_index = 0
-		
+		target_slot.get_parent()._on_dice_button_toggled(true)
 	else:
 		reparent_parent(original_parent, false)
 		print("Could not finding specific slot matched")
-		position = original_position
+		get_parent().position = original_position
+		position = Vector2.ZERO
 		z_index = original_z_index
+		var original_slot := original_parent as Control
+		if original_slot != null and original_slot.get_parent().has_method("_on_dice_button_toggled"):
+			original_slot.get_parent()._on_dice_button_toggled(true)
 		
 		original_parent.move_child(
 			get_parent(),
