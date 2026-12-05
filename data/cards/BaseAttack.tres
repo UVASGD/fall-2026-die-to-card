@@ -1,26 +1,21 @@
 [gd_resource type="Resource" script_class="ActionCard" format=3 uid="uid://cmsf1u7ve8uvm"]
 
 [ext_resource type="Script" uid="uid://bcjawcoj5h5uk" path="res://combat/unit/card_action.gd" id="1_o0ip1"]
-[ext_resource type="Texture2D" uid="uid://dwcrxkxk8np4a" path="res://icon.svg" id="2_rk70c"]
+[ext_resource type="Texture2D" uid="uid://bqti7gm0lmpl4" path="res://assets/art/card_portraits/sword.png" id="2_rk70c"]
 [ext_resource type="Script" uid="uid://p3x30n8fugit" path="res://combat/card/action_card.gd" id="3_ausec"]
 
-[sub_resource type="Resource" id="Resource_s5h35"]
+[sub_resource type="Resource" id="Resource_ac5at"]
 script = ExtResource("1_o0ip1")
-text = "Attack forward 1"
+text = "attack forward 1"
+args = Array[String](["\"enemy\"", "\"cell\"", "1", "Vector2i(1,0)"])
 value = 1
 intent_type = 1
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_hehyl"]
-resource_local_to_scene = true
-atlas = ExtResource("2_rk70c")
-region = Rect2(33, 82, 26, 12)
-filter_clip = true
+metadata/_custom_type_script = "uid://bcjawcoj5h5uk"
 
 [resource]
 script = ExtResource("3_ausec")
-name = "Attack"
-portrait = SubResource("AtlasTexture_hehyl")
-card_class = 0
+name = "Attackin"
+portrait = ExtResource("2_rk70c")
 actions = Dictionary[String, ExtResource("1_o0ip1")]({
-"Stab": SubResource("Resource_s5h35")
+"attack": SubResource("Resource_ac5at")
 })

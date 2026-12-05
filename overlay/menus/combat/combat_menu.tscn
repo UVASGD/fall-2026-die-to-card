@@ -69,6 +69,8 @@ layout_mode = 2
 text = "Enemy Dice Pool"
 horizontal_alignment = 1
 
+[node name="Node" type="Node" parent="DiceRiver" unique_id=1791973033]
+
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1661193295]
 layout_mode = 1
 anchors_preset = 4

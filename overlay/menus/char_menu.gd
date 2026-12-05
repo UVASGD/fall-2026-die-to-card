@@ -1,6 +1,6 @@
 extends Overlay
 
-var char1 = ['joe', 'he\'s the goat: Cards 1-12', 20, 3, 'res://data/playsets/char1set.tres'] 
+var char1 = ['testing', 'put thing here, trust', 20, 3, 'uid://w0jt5mmwa43t'] 
 var char2 = ['joe2', 'she\'s the beast: Cards 13-24', 15, 4, 'res://data/playsets/char2set.tres']
 var char3 = ['joe3', 'they\'s the bone: Cards 25-36', 10, 5, 'res://data/playsets/char3set.tres']
 var selectChar = char1
@@ -25,8 +25,7 @@ func _on_texture_button_3_mouse_entered() -> void:
 	setCharInfo(char3)
 	
 func _on_select_pressed() -> void:
-	DirAccess.copy_absolute(selectChar[4], 'res://data/playsets/playerset.tres')
-	var charSet : Playset = load('res://data/playsets/playerset.tres')
+	var charSet : Playset = load(selectChar[4])
 	PlayerData.load_playset(charSet)
 	PlayerData.health_max = selectChar[2]
 	PlayerData.health = PlayerData.health_max

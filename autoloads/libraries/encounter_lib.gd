@@ -6,8 +6,7 @@ extends Node
 
 # for combat encounters, please use the name format combat_(id) for easy id
 const ENCOUNTERS : Dictionary[StringName,String] = {
-	&"combat_test":"uid://dg14c5hfapaia",
-	&"char_test":"uid://dg14c5hfapaia"
+	&"combat_test":"uid://b17ovqmdexyt6",
 	}
 
 
