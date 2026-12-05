@@ -7,6 +7,11 @@ extends Node2D
 #WARNING: when instancing a unit scene, please remember to replace the unit data
 #         of the instance, the unit data here is generic (default)
 
+@export var sprite_sheet: Texture2D
+@onready var sprite2d: Sprite2D = $Sprite2D
+
+
+
 enum INTENT_TYPE {
 	NULL, #this is just default or no type, I couldn't come up with a better name
 	ATTACK,
@@ -14,6 +19,9 @@ enum INTENT_TYPE {
 	HEAL,
 	MOVE
 }
+#animation stuff
+@onready var AniTree : AnimationTree = $AnimationTree 
+
 
 enum UNIT_CLASS {
 	NULL, #lack of class (THIS IS IMPORTANT! DON'T DELETE THIS!)
@@ -29,6 +37,8 @@ enum UNIT_CLASS {
 @export var select_icon : Texture2D = null #NOTE: we could also make this animation later...
 @export var intent_display : UnitIntentsDisplay = null
 @export var health_display : Label = null
+
+#combat stuff
 var health : int
 var location : Vector2i
 var statuses : Array[String] #TODO: make this work when I setup buffs/debuffs
@@ -41,14 +51,18 @@ func _ready() -> void:
 	if health_display != null:
 		health_display.text = str(health)
 
+
 func take_damage(damage : int):
 	var new_health = max(0,health - damage)
 	if health_display != null:
 		health_display.text = str(health)
 	if new_health == 0:
 		die()
+	else:
+		AniTree.play_animation("hurt")
 
 func die(): #TODO: fill in death animation trigger
+	AniTree.play_animation("death")
 	CombatManager.combat_grid.unit_grid.erase(location)
 	queue_free()
 

@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://dwcrxkxk8np4a" path="res://icon.svg" id="3_i6tik"]
 [ext_resource type="PackedScene" uid="uid://b3yx6xnubrg0e" path="res://combat/unit/intent_display.tscn" id="4_v1ps5"]
 [ext_resource type="Script" uid="uid://bcbasl5emgwx0" path="res://combat/unit/intent_display.gd" id="5_mrl5x"]
+[ext_resource type="AnimationLibrary" uid="uid://cxslpb6bk4khp" path="res://assets/animations/libraries/base.tres" id="7_ckbvw"]
+[ext_resource type="PackedScene" uid="uid://bfhurlbwoqjdq" path="res://combat/unit/animation.tscn" id="7_va4oc"]
 
 [sub_resource type="Resource" id="Resource_i6tik"]
 resource_local_to_scene = true
@@ -20,26 +22,63 @@ metadata/_custom_type_script = "uid://bvoibweo8641m"
 atlas = ExtResource("3_i6tik")
 region = Rect2(52, 70, 24, 24)
 
+[sub_resource type="Animation" id="Animation_va4oc"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:self_modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ckbvw"]
+_data = {
+&"RESET": SubResource("Animation_va4oc")
+}
+
 [node name="BaseUnit" type="Node2D" unique_id=793741451 node_paths=PackedStringArray("intent_display", "health_display")]
 script = ExtResource("1_3dtal")
+sprite_sheet = ExtResource("3_i6tik")
 unit_data = SubResource("Resource_i6tik")
 select_icon = SubResource("AtlasTexture_mrl5x")
 intent_display = NodePath("IntentDisplay")
 health_display = NodePath("HealthLabel")
 
-[node name="Sprite" type="Sprite2D" parent="." unique_id=746202254]
-position = Vector2(-4.7683716e-07, 0.49999976)
-scale = Vector2(0.24999999, 0.2578125)
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=746202254]
+z_index = -1
+position = Vector2(1, 0)
+scale = Vector2(0.22558594, 0.22265624)
 texture = ExtResource("3_i6tik")
-
-[node name="IntentDisplay" parent="." unique_id=1846889741 instance=ExtResource("4_v1ps5")]
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 8.0
-offset_bottom = 8.0
-script = ExtResource("5_mrl5x")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1049464736]
 
 [node name="HealthLabel" type="Label" parent="." unique_id=462204342]
 offset_left = -30.0
@@ -49,3 +88,19 @@ theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_constants/outline_size = 4
 text = "123"
 horizontal_alignment = 1
+
+[node name="IntentDisplay" parent="." unique_id=1846889741 instance=ExtResource("4_v1ps5")]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("5_mrl5x")
+
+[node name="AnimationTree" parent="." unique_id=2069699936 node_paths=PackedStringArray("sprite2d", "unit") instance=ExtResource("7_va4oc")]
+animation_library = ExtResource("7_ckbvw")
+sprite2d = NodePath("../Sprite2D")
+unit = NodePath("..")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=892232546]
+libraries/ = SubResource("AnimationLibrary_ckbvw")
+libraries/base = ExtResource("7_ckbvw")

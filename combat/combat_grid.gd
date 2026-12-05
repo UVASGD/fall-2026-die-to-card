@@ -176,10 +176,17 @@ func move_unit(unit : Unit, new_coords : Vector2i, deployment : bool = false) ->
 		#TODO: add in deployment animation here!
 		unit.position = Vector2i(terrain_map.map_to_local(new_coords))
 	else:
+		#animatiion move
+		unit.AniTree.play_animation("move")
+		
+		#move unit
 		var move_tween : Tween = unit.create_tween().bind_node(unit)
 		#TODO: tweak this tween at some point to make the anim good
 		#TODO: also trigger movement animation in unit here
 		move_tween.tween_property(unit,"position",terrain_map.map_to_local(new_coords),unit.unit_data.speed/3.0)
+		move_tween.finished.connect(
+			func(): unit.AniTree.play_animation("idle")
+		)
 	return true
 
 #region highlighting

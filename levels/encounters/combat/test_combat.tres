@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CombatEncounter" format=3 uid="uid://b17ovqmdexyt6"]
+
+[ext_resource type="Script" uid="uid://buuuhklescd24" path="res://levels/encounters/combat_encounter.gd" id="1_lhv7r"]
+[ext_resource type="Resource" uid="uid://w0jt5mmwa43t" path="res://data/playsets/playerset.tres" id="1_upqvt"]
+[ext_resource type="Resource" uid="uid://ce6annbx6nq45" path="res://data/terrain/open_field.tres" id="3_s4m0s"]
+
+[resource]
+script = ExtResource("1_lhv7r")
+terrain_map = ExtResource("3_s4m0s")
+enemy_playset = ExtResource("1_upqvt")
+enemy_health = 20
+type = 0
+metadata/_custom_type_script = "uid://buuuhklescd24"

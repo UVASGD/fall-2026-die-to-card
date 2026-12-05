@@ -5,8 +5,9 @@ extends Node
 
 const LEVELS : Dictionary[StringName,String] = {
 	&"titlescreen" : "uid://be8uufjh0lvxv",
-	&"combat_arena" : "uid://cutnrcn078gls"
-}
+	&"combat_arena" : "uid://cutnrcn078gls",
+	&"char_select" : "uid://cpat5yu3so1ep",
+	}
 
 #const BACK_LEVELS : Dictionary[String,StringName] = {
 	#"uid://be8uufjh0lvxv" : &"titlescreen",
@@ -16,13 +17,16 @@ const LEVELS : Dictionary[StringName,String] = {
 const OVERLAYS : Dictionary[StringName,String] = {
 	&"titlescreen_menu": "uid://c08m6jqvkj53w",
 	&"blank_transition": "uid://bfc6oo33uoifm", #fanfareless swap
-	&"combat_menu": "uid://b4720mj7xepuf"
-}
+	&"combat_menu": "uid://b4720mj7xepuf",
+	&"char_menu": 'uid://cuklfad57bfmo',
+	}
 
 const BACK_OVERLAYS : Dictionary[String,StringName] = {
 	"uid://c08m6jqvkj53w": &"titlescreen_menu",
 	"uid://bfc6oo33uoifm": &"blank_transition",
-	"uid://b4720mj7xepuf": &"combat_menu"
+	"uid://b4720mj7xepuf": &"combat_menu",
+	"uid://cuklfad57bfmo": &"char_menu",
+	
 }
 
 ## call this to obtain level uid safely

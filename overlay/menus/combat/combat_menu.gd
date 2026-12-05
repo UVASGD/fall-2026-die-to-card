@@ -34,3 +34,6 @@ func update_enemy_health(value: int):
 
 func update_enemy_reserves(value: int):
 	enemy_reserves_display.text = "Reserves: %s" % value
+	
+func _on_button_pressed():
+	CombatManager.progress_phase()

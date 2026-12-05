@@ -4,5 +4,5 @@ extends Overlay
 
 
 func _on_game_button_pressed() -> void:
-	OverlayManager.run_transition(&"combat_arena",&"combat_test",&"blank_transition",[&"combat_menu"])
+	OverlayManager.run_transition(&"char_select",&"test_menu",&"blank_transition",[&"char_menu"])
 	
