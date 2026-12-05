@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://0m6rp18u1byk"]
+[gd_scene format=3 uid="uid://cuklfad57bfmo"]
 
-[ext_resource type="Script" uid="uid://kgh4tlx8ldbp" path="res://overlay/menus/char_menu.gd" id="1_fmgk4"]
+[ext_resource type="Script" path="res://overlay/menus/char_menu.gd" id="1_fmgk4"]
 [ext_resource type="Texture2D" uid="uid://dwcrxkxk8np4a" path="res://icon.svg" id="2_dr6mv"]
 
 [node name="CharMenu" type="Control" unique_id=1126702116]
