@@ -4,7 +4,6 @@ var char1 = ['joe', 'he\'s the goat: Cards 1-12', 20, 3, 'res://data/playsets/ch
 var char2 = ['joe2', 'she\'s the beast: Cards 13-24', 15, 4, 'res://data/playsets/char2set.tres']
 var char3 = ['joe3', 'they\'s the bone: Cards 25-36', 10, 5, 'res://data/playsets/char3set.tres']
 var selectChar = char1
-@onready var player = $player_data
 
 func enter():
 	setCharInfo(char1)

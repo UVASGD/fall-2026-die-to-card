@@ -18,14 +18,14 @@ const OVERLAYS : Dictionary[StringName,String] = {
 	&"titlescreen_menu": "uid://c08m6jqvkj53w",
 	&"blank_transition": "uid://bfc6oo33uoifm", #fanfareless swap
 	&"combat_menu": "uid://b4720mj7xepuf",
-	&"char_menu": 'uid://0m6rp18u1byk',
+	&"char_menu": 'uid://cuklfad57bfmo',
 	}
 
 const BACK_OVERLAYS : Dictionary[String,StringName] = {
 	"uid://c08m6jqvkj53w": &"titlescreen_menu",
 	"uid://bfc6oo33uoifm": &"blank_transition",
 	"uid://b4720mj7xepuf": &"combat_menu",
-	"uid://0m6rp18u1byk": &"char_menu",
+	"uid://cuklfad57bfmo": &"char_menu",
 	
 }
 
