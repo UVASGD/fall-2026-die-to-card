@@ -163,70 +163,50 @@ func target_column(column : int) -> Array[Unit]:
 			targets.append(p_unit)
 	return targets
 #endregion
-
-#also handles deployment
-func move_unit(unit : Unit, destination : Vector2i, deployment : bool = false) -> bool:
-	if !check_coords_movable_to(destination): return false
-	
-	unit_grid.erase(unit.location)
+#depolys units to combat rgid
+func deploy_unit(unit: Unit, new_coords: Vector2i) -> bool:
+	if unit_grid.get(new_coords) != null:
+		print("there's a unit in the way of movement")
+		return false
+	if new_coords.x < 0 or new_coords.x >= grid_size.x:
+		prints("no out of bounds placement(x)",grid_size.x)
+		return false
+	elif new_coords.y < 0 or new_coords.y >= grid_size.y:
+		print("no out of bounds placement(y)")
+		return false
 	unit.location = new_coords
 	unit_grid.set(new_coords,unit)
-	if deployment:
-		if not unit in get_children():
-			add_child(unit)
-		#TODO: add in deployment animation here!
-		unit.position = Vector2i(terrain_map.map_to_local(new_coords))
-	else:
-		#animation move
-		unit.AniTree.play_animation("move")
-		
-		#move unit
-		var move_tween : Tween = unit.create_tween().bind_node(unit)
-		#TODO: tweak this tween at some point to make the anim good
-		#TODO: also trigger movement animation in unit here
-		move_tween.tween_property(unit,"position",terrain_map.map_to_local(new_coords),unit.unit_data.speed/3.0)
-		move_tween.finished.connect(
-			func(): unit.AniTree.play_animation("idle")
-		)
-	return true
-
-# deployment; practically identical to move_unit but for clarity
-func deploy_unit(unit: Unit, coords: Vector2i) -> bool:
-	if !check_coords_movable_to(coords): return false
-	unit_grid.erase(unit.location)
-	unit.location = coords
-	unit_grid.set(coords,unit)
 	if not unit in get_children():
 		add_child(unit)
 	#TODO: add in deployment animation here!
-	unit.position = Vector2i(terrain_map.map_to_local(coords))
+	unit.position = Vector2i(terrain_map.map_to_local(new_coords))
 	return true
-	
-
-# checks if grid coords store an entity or are out of bounds and returns false if this is the case
-func check_coords_movable_to(coords : Vector2i):
-	var mt = true
-	if unit_grid.get(coords) != null:
+#moves units on combat rgid
+func move_unit(unit : Unit, new_coords : Vector2i) -> bool:
+	if unit_grid.get(new_coords) != null:
 		print("there's a unit in the way of movement")
-		mt = false
-	if check_coords_out_of_bounds(coords):
-		mt = false
-	return mt
-
-# self-explanatory
-func check_coords_out_of_bounds(coords : Vector2i):
-	var oob = false
-	var text = "no out of bounds movement"
-	if coords.x < 0 or coords.x >= grid_size.x:
-		text += " (x: {0} out of [0, {1}))".format([coords.x, grid_size.x])
-		oob = true
-	if coords.y < 0 or coords.y >= grid_size.y:
-		text += " (y: ${0} out of [0, ${1}))".format([coords.y, grid_size.y])
-		oob = true
-	if oob: print(text)
-	print("cannot move: %s" %oob)
-	return oob
-
+		return false
+	if new_coords.x < 0 or new_coords.x >= grid_size.x:
+		prints("no out of bounds movement(x)",grid_size.x)
+		return false
+	elif new_coords.y < 0 or new_coords.y >= grid_size.y:
+		print("no out of bounds movement(y)")
+		return false
+	unit_grid.erase(unit.location)
+	unit.location = new_coords
+	unit_grid.set(new_coords,unit)
+	#animatiion move
+	unit.AniTree.play_animation("move")
+	
+	#move unit
+	var move_tween : Tween = unit.create_tween().bind_node(unit)
+	#TODO: tweak this tween at some point to make the anim good
+	#TODO: also trigger movement animation in unit here
+	move_tween.tween_property(unit,"position",terrain_map.map_to_local(new_coords),unit.unit_data.speed/3.0)
+	move_tween.finished.connect(
+		func(): unit.AniTree.play_animation("idle")
+	)
+	return true
 
 #region highlighting
 func highlight_team():
@@ -250,7 +230,3 @@ func clear_highlight_layer():
 func highlight_tile(coords : Vector2i, type : String):
 	highlight_layer.set_cell(coords,0,highlight_atlas.get(type,highlight_atlas.get("target")))
 #endregion
-
-func _process(delta: float) -> void:
-	pass
-	#print("Troop at 0, 0.", target_cell(Vector2i(0,0)))
