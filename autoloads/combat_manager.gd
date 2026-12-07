@@ -170,8 +170,10 @@ func player_deploy(map_pos : Vector2):
 		var selected_unit : Unit = combat_menu.unit_selection.get_selected_unit()
 		if selected_unit != null:
 			selected_unit = selected_unit.duplicate(8)
-			selected_unit.unit_data = selected_unit.unit_data.duplicate(true)
-			#backup cost check, but shouldn't be necessary
+			var original_data : UnitData = selected_unit.unit_data
+			selected_unit.unit_data = original_data.duplicate(true)
+			if original_data.auto_action != null:
+				selected_unit.unit_data.auto_action = original_data.auto_action.duplicate(true)
 			if selected_unit.unit_data.cost > player_reserves:
 				print("too costly triggered for player, but how?")
 				combat_menu.unit_selection.deselect_unit()
@@ -269,22 +271,24 @@ func process_intent(intent : Array):
 				if i is Unit:
 					i.heal(card_action.value)
 		Unit.INTENT_TYPE.MOVE:
-			if not unit.enemy:
-				if unit_coords.x+card_action.value >= combat_grid.grid_size.x:
+			if not unit.unit_data.is_enemy:
+				var target_x : int = unit_coords.x + card_action.value
+				if target_x >= combat_grid.grid_size.x:
 					enemy_health -= unit.health
 					unit.die()
-				var success : bool = combat_grid.move_unit(unit,Vector2i(unit_coords.x+card_action.value,unit_coords.y))
+					return
+				var success : bool = combat_grid.move_unit(unit, Vector2i(target_x, unit_coords.y))
 				if not success:
 					pass
-					#TODO: nice little animation here perhaps, or do nothing idk
 			else:
-				if unit_coords.x+card_action.value < 0:
+				var target_x : int = unit_coords.x - card_action.value
+				if target_x < 0:
 					player_health -= unit.health
 					unit.die()
-				var success : bool = combat_grid.move_unit(unit,Vector2i(unit_coords.x-card_action.value,unit_coords.y))
+					return
+				var success : bool = combat_grid.move_unit(unit, Vector2i(target_x, unit_coords.y))
 				if not success:
 					pass
-					#TODO: nice little animation here perhaps, or do nothing idk
 		Unit.INTENT_TYPE.DEFEND:
 			unit.do()
 			var targets : Array = args_to_targets(intent,unit.unit_data.is_enemy)
@@ -383,26 +387,34 @@ func args_to_targets(intent : Array, enemy : bool) -> Array:
 		match target: 
 			"ally":
 				for i in targets:
-					if not enemy == i.enemy:
-						erase_list.append(i)
+					if i == null:
+						continue
+					if not i is String:
+						if not enemy == i.enemy:
+							erase_list.append(i)
 					else:
 						if not enemy:
-							if i == "enemy_command":
-								erase_list.append("enemy_command")
-						else:
-							if i == "player_command":
-								erase_list.append("player_command")
+							if i is String:
+								if i == "enemy_command":
+									erase_list.append("enemy_command")
+								else:
+									if i == "player_command":
+										erase_list.append("player_command")
 			"enemy":
 				for i in targets:
-					if enemy == i.enemy:
-						erase_list.append(i)
+					if i == null:
+						continue
+					if not i is String:
+						if enemy == i.enemy:
+							erase_list.append(i)
 					else:
 						if not enemy:
-							if i == "player_command":
-								erase_list.append("player_command")
-						else:
-							if i == "enemy_command":
-								erase_list.append("enemy_command")
+							if i is String:
+								if i == "player_command":
+									erase_list.append("player_command")
+								else:
+									if i == "enemy_command":
+										erase_list.append("enemy_command")
 		for i in erase_list:
 			targets.erase(i)
 	else:

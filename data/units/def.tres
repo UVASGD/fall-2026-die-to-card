@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_a31kp"]
 script = ExtResource("1_3tb13")
 text = "lilPip"
-args = ["ally", "square", Vector2i(2, 2), Vector2(0, 0)]
+args = ["ally", "square", Vector2i(3, 3), Vector2(-1, -1)]
 value = 1
 intent_type = 4
 metadata/_custom_type_script = "uid://bcjawcoj5h5uk"
@@ -17,7 +17,6 @@ unit_uid = "uid://bjwluvihrjdae"
 name = "defense"
 max_health = 5
 speed = 1
-defense = 5
 luck = 0.2
 auto_action = SubResource("Resource_a31kp")
 cost = 4

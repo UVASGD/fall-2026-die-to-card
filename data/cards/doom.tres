@@ -7,9 +7,9 @@
 [sub_resource type="Resource" id="Resource_ac5at"]
 resource_local_to_scene = true
 script = ExtResource("1_65fxw")
-text = "may all that stand turn to dust"
-args = ["all", "square", Vector2i(141, 150), Vector2i(-1, -1)]
-value = 1
+text = "mutual death"
+args = ["all", "square", Vector2i(5, 5), Vector2i(0, 0)]
+value = 2
 intent_type = 1
 metadata/_custom_type_script = "uid://bcjawcoj5h5uk"
 

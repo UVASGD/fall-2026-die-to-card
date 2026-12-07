@@ -66,6 +66,8 @@ func enact_deploy():
 			
 			var unit : Unit = (load(s_unit.unit_uid) as PackedScene).instantiate()
 			unit.unit_data = s_unit.duplicate(true)
+			if s_unit.auto_action != null:
+				unit.unit_data.auto_action = s_unit.auto_action.duplicate(true)
 			
 			#calculating if enemy gambles or uses their brain (based on difficulty)
 			var r : float = randf()

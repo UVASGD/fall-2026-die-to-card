@@ -1,7 +1,7 @@
 extends Overlay
 
-var char1 = ['chillguy', 'just a chill guy with nothing to lose', 1, 25, 'uid://c1w8l4avfuemi'] 
-var char2 = ['pip Withc', 'she\'s  user of the pips: Cards 13-24', 15, 4, 'uid://cpre5y56atx8c']
+var char1 = ['Chillguy69', 'just a chill guy with nothing to lose', 1, 25, 'uid://c1w8l4avfuemi'] 
+var char2 = ['Pip Withc', 'she\'s  user of the pips', 15, 4, 'uid://cpre5y56atx8c']
 var char3 = ['Bomb Guy', 'guy with a hot head and mayby deadly', 10, 5, 'uid://bm8fjd6gm3yce']
 var selectChar = char1
 

@@ -76,6 +76,7 @@ func do():
 func die(): #TODO: fill in death animation trigger
 	AniTree.play_animation("death")
 	CombatManager.combat_grid.unit_grid.erase(location)
+	await AniTree.animation_finished
 	queue_free()
 
 func heal(healing: int):

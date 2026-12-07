@@ -7,8 +7,8 @@
 [sub_resource type="Resource" id="Resource_ac5at"]
 resource_local_to_scene = true
 script = ExtResource("1_002pk")
-text = "curse those who hurt you"
-args = ["enemy", "column", 1, Vector2i(1, 0)]
+text = "pew pew"
+args = ["all", "square", Vector2i(3, 3), Vector2i(3, -1)]
 value = 1
 intent_type = 1
 metadata/_custom_type_script = "uid://bcjawcoj5h5uk"
