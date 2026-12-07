@@ -18,7 +18,7 @@ script = ExtResource("1_oat60")
 [node name="Background" type="Parallax2D" parent="." unique_id=1789196630]
 scroll_offset = Vector2(320, 180)
 repeat_size = Vector2(680, 400)
-autoscroll = Vector2(6, 120)
+autoscroll = Vector2(1, 120)
 repeat_times = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=966097105]
