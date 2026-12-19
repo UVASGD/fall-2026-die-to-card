@@ -77,7 +77,7 @@ func clear_display():
 func disable_actions():
 	for i in action_box.get_children():
 		if i is ActionCardDisplayAction:
-			i.dice_button.button_pressed = false
+			i.dice_slot.button_pressed = false
 
 #the following two functions are there for focus, and other fun effects in the future
 func _on_mouse_entered() -> void:

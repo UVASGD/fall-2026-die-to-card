@@ -138,6 +138,7 @@ func set_phase(phase : PHASE):
 func _phase_change(new_phase : PHASE):
 	match new_phase:
 		PHASE.DEPLOY:
+			combat_menu.dice_manager.return_used_dice()
 			enemy_reserves += 3
 			player_reserves += 3
 			combat_level.enemy_manager.enact_deploy()
@@ -146,7 +147,9 @@ func _phase_change(new_phase : PHASE):
 		PHASE.COMMAND:
 			combat_level.enemy_manager.enact_command()
 			for i : Unit in combat_grid.unit_grid.values():
-				i.set_intents([])
+				i.clear_intents()
+				var auto_action: CardAction = i.unit_data.auto_action
+				i.intent_display.display_intent(auto_action.intent_type, auto_action.value)
 			combat_menu.unit_selection.visible = false
 			combat_menu.card_manager.draw(player_draw)
 			combat_menu.card_manager.current_select_mode = CombatActionCardManager.SELECT_MODE.COMMAND

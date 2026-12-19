@@ -330,18 +330,21 @@ func select_card(selected : ActionCardDisplay):
 func deselect_cards(selected : Array[ActionCardDisplay], destination : DESTINATION) -> void:
 	for i : ActionCardDisplay in selected:
 		if i in selected_cards: #safety catch!
+			i.disable_actions()
 			match destination:
 				DESTINATION.HAND:
 					player_hand.append(i)
 					_connect_hand_signals(i)
-					i.disable_actions()
 					i.focus = false
 					_update_hand()
 				DESTINATION.DISCARD:
+					dice_manager.stash_card_dice(i)
 					var new_target : Vector2 = player_mat_pos.to_local(player_discard_mat.global_position)
 					i.move_target(new_target,0.0,true)
 					player_discard.append(i.action_card)
 			i.can_action_focus = false
+			for action: CardAction in i.action_card.actions.values():
+				action.focus = false
 			selected_cards.erase(i)
 	if selected_cards.is_empty():
 		close_select()
@@ -401,7 +404,22 @@ func command_unit(unit : Unit) -> void:
 		var selected_actions : Array[CardAction] = selected_cards.get(0).action_card.actions.values()
 		for i in selected_actions:
 			if i.focus:
-				focus_actions.append(i)
+				var action_copy: CardAction = i.duplicate(true)
+				
+				if not i.diceslot.is_empty():
+					var selected_card: ActionCardDisplay = selected_cards[0]
+					for child in selected_card.action_box.get_children():
+						if child is ActionCardDisplayAction:
+							var action_row: ActionCardDisplayAction = child
+							if action_row.card_action == i:
+								for slot_child in action_row.dice_slot.get_children():
+									if slot_child is Dice:
+										var die: Dice = slot_child
+										action_copy.value = die.roll()
+										break
+								break
+								
+				focus_actions.append(action_copy)
 		if unit.set_intents(focus_actions):
 			deselect_cards(selected_cards,DESTINATION.DISCARD)
 			command_ready = false

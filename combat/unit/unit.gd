@@ -94,7 +94,6 @@ func set_intents(actions : Array[CardAction]) -> bool:
 	for i in actions:
 		intent_display.display_intent(i.intent_type,i.value)
 		intent_actions.append(i)
-	intent_display.display_intent(unit_data.auto_action.intent_type,unit_data.auto_action.value)
 	return true
 
 ##remove a specific intents

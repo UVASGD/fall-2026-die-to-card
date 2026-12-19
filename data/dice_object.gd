@@ -39,7 +39,7 @@ enum COLOR {
 	RED, # 0
 	YELLOW, # 1
 	BLUE, # 2
-	NONE
+	NONE # 3
 }
 
 ### 																			value/weight setters
@@ -148,7 +148,7 @@ func getHash(): #probably useless
 
 func canGoInSlot(slot: Control):
 	var col = slot.get("color")
-	if col == null or col == COLOR.NONE:
+	if col == 3:
 		return true
 	return col == color
 	

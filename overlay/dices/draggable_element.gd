@@ -23,6 +23,9 @@ func _ready() -> void:
 func reparent_parent(dest,keep_global_transform):
 	get_parent().reparent(dest,keep_global_transform)
 
+func clear_dests():
+	destinations = []
+
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
@@ -82,12 +85,14 @@ func finish_drag() -> void:
 		if is_instance_valid(dest):
 			if dest.get_global_rect().has_point(get_global_mouse_position()):
 				print("Overlapped destination: ", dest.name)
+				print("Your Dice: ", get_parent().color, "Their Slot: ", dest.color)
 				if get_dice_children(dest) > 0:
 					print("Destination ", dest.name, " contains ", get_dice_children(dest), " dice at the destination. 
 					Skipping destination and searching for other destination at mouse position.")
-				elif get_parent().canGoInSlot(dest):
+				elif not get_parent().canGoInSlot(dest):
 					print("Destination ", dest.name, " has a color that does not accept
-					dice of your color. A colorist little slot.")
+					dice of your color. It only likes ", dest.color, " dice, whereas your dice is ", 
+					get_parent().color, ". A colorist little slot.")
 				else:
 					target_slot = dest
 					print("Element added as child to destination ", dest.name)
@@ -95,9 +100,11 @@ func finish_drag() -> void:
 
 	if target_slot:
 		reparent_parent(target_slot, false)
-		position = Vector2.ZERO
+		#position = Vector2.ZERO
+		# dumb stupid overide
+		global_position = Vector2(275,170)
 		z_index = 0
-		
+		target_slot.get_parent()._on_dice_button_toggled(true)
 	else:
 		reparent_parent(original_parent, false)
 		print("Could not finding specific slot matched")

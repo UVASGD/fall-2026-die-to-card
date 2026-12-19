@@ -7,7 +7,7 @@
 modulate = Color(1.353256, 1.353256, 1.353256, 1)
 z_index = 100
 z_as_relative = false
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(20, 20)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,7 +18,7 @@ script = ExtResource("1_lowrt")
 
 [node name="draggable_element" parent="." unique_id=1394648207 instance=ExtResource("2_lowrt")]
 layout_mode = 0
-offset_right = 64.0
-offset_bottom = 64.0
+offset_right = 16.0
+offset_bottom = 16.0
 
 [node name="Node" type="Node" parent="." unique_id=532885783]
