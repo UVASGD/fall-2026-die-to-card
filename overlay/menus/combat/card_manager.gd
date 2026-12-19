@@ -313,14 +313,11 @@ func select_card(selected : ActionCardDisplay):
 				player_hand.erase(selected)
 				_update_hand()
 				_update_select_spread()
-				# designates the button as the dice slot because
-				# there's a button in the card vvv \_("/)_/ vvv
-				var actions = selected.action_box.get_children()
-				for i in actions: 
-					dice_manager.append_dest(i.dice_slot)
-				# done?
-				#TODO: insert diceslot filling stuff RIGHT HERE!
-				#
+				var dice_destinations: Array[Control] = []
+				for action in selected.action_box.get_children():
+					if action is ActionCardDisplayAction and action.dice_slot.visible:
+						dice_destinations.append(action.dice_slot)
+				dice_manager.set_destinations(dice_destinations)
 			else:
 				return #no do thing if thing is full
 		SELECT_MODE.DISCARD:
@@ -330,6 +327,8 @@ func select_card(selected : ActionCardDisplay):
 func deselect_cards(selected : Array[ActionCardDisplay], destination : DESTINATION) -> void:
 	for i : ActionCardDisplay in selected:
 		if i in selected_cards: #safety catch!
+			dice_manager.return_dice_from_card(i)
+			dice_manager.clear_destinations()
 			i.disable_actions()
 			match destination:
 				DESTINATION.HAND:
@@ -421,9 +420,14 @@ func command_unit(unit : Unit) -> void:
 								
 				focus_actions.append(action_copy)
 		if unit.set_intents(focus_actions):
+			for die in used_dice:
+				die.draggable_element.disabled = true
+				die.draggable_element.destinations.clear()
 			deselect_cards(selected_cards,DESTINATION.DISCARD)
 			command_ready = false
 		else:
+			for die in used_dice:
+				die.used = false
 			print("unit cannot hold this many (additional) intents")
 			#TODO: put up a ui thingy here letting people know of the issue
 #endregion

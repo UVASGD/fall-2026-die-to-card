@@ -58,11 +58,18 @@ func start_drag() -> bool:
 	if destinations.is_empty():
 		push_error("Assign at least one Destination.")
 		return false
+
+	original_parent = get_parent().get_parent()
+	original_position = get_parent().position
+	original_index = get_parent().get_index()
+	var current_slot := original_parent as Control
+	if current_slot != null and current_slot.get_parent().has_method("_on_dice_button_toggled"):
+		current_slot.get_parent()._on_dice_button_toggled(false)
+
 	print("after. now dragging = true")
 	dragging = true
 
 	drag_offset = get_global_mouse_position() - global_position
-	original_position = position
 	original_z_index = z_index
 	
 	reparent_parent(drag_layer, true)
@@ -108,8 +115,12 @@ func finish_drag() -> void:
 	else:
 		reparent_parent(original_parent, false)
 		print("Could not finding specific slot matched")
-		position = original_position
+		get_parent().position = original_position
+		position = Vector2.ZERO
 		z_index = original_z_index
+		var original_slot := original_parent as Control
+		if original_slot != null and original_slot.get_parent().has_method("_on_dice_button_toggled"):
+			original_slot.get_parent()._on_dice_button_toggled(true)
 		
 		original_parent.move_child(
 			get_parent(),

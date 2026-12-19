@@ -6,7 +6,7 @@ class_name EnemyManager
 
 var enemy_cards : Array[ActionCard] = []
 var enemy_units : Array[UnitData] = []
-var enemy_dice : Array = [] #TODO: fill in this with the dice system
+var enemy_dice : Array[DiceData] = []
 
 #region in-game state management
 var deck : Array[ActionCard]
@@ -14,13 +14,14 @@ var discard : Array[ActionCard]
 var hand : Array[ActionCard]
 #endregion
 
-func prep_enemy(cards : Array[ActionCard], units : Array[UnitData], dice : Array):
+func prep_enemy(cards : Array[ActionCard], units : Array[UnitData], dice : Array[DiceData]):
 	enemy_cards = cards
+	enemy_units.clear()
 	for i : UnitData in units:
 		var enemy_data : UnitData = i.duplicate(true)
 		enemy_data.is_enemy = true
 		enemy_units.append(enemy_data)
-	enemy_dice = dice
+	enemy_dice = dice.duplicate()
 	deck = enemy_cards
 	deck.shuffle()
 
@@ -99,6 +100,7 @@ func enact_deploy():
 #runs the command phase for the enemy
 func enact_command():
 	var available_units : Array[Unit]
+	var available_dice: Array[DiceData] = enemy_dice.duplicate()
 	for i : Unit in CombatManager.combat_grid.unit_grid.values():
 		if i.unit_data.is_enemy:
 			if i.unit_data.intent_slots > i.intent_actions.size():
@@ -110,16 +112,40 @@ func enact_command():
 		p_units.shuffle()
 		for j : Unit in p_units:
 			if j.unit_data.unit_class == selected_card.card_class:
-				var p_actions : Array[CardAction]
+				var available_actions: Array[CardAction] = []
 				for k in selected_card.actions.values():
-					#TODO: put in dice checking here
-					p_actions.append(k)
-				j.set_intents([p_actions.pick_random()])
-				if j.unit_data.intent_slots <= j.intent_actions.size():
-					available_units.erase(j)
+					if k.diceslot.is_empty() or _find_matching_die(k, available_dice) != null:
+						available_actions.append(k)
+				if not available_actions.is_empty():
+					var selected_action: CardAction = available_actions.pick_random()
+					var resolved_action: CardAction = selected_action.duplicate(true)
+					var die: DiceData = _find_matching_die(selected_action, available_dice)
+					if die != null:
+						var roll: Variant = die.roll_value()
+						if roll == null:
+							continue
+						resolved_action.value += int(roll)
+						available_dice.erase(die)
+					if j.set_intents([resolved_action]) and j.unit_data.intent_slots <= j.intent_actions.size():
+						available_units.erase(j)
 				break
 		discard_card_from_hand(selected_card)
 	discard_hand() #just in case discard anything that's left over
+
+func _find_matching_die(action: CardAction, dice: Array[DiceData]) -> DiceData:
+	if action.diceslot.is_empty():
+		if dice.is_empty():
+			return null
+		return dice.pick_random()
+	var slot_color: Variant = action.diceslot.get("color", Dice.COLOR.YELLOW)
+	if typeof(slot_color) != TYPE_INT or slot_color < Dice.COLOR.RED or slot_color > Dice.COLOR.NONE:
+		push_error("Enemy action has an invalid dice slot color.")
+		return null
+	var required_color: int = int(slot_color)
+	for die in dice:
+		if die != null and (required_color == Dice.COLOR.NONE or die.color == required_color):
+			return die
+	return null
 
 #region enemy_drawing_stuff
 func draw_cards(num : int):
